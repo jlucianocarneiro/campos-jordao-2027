@@ -442,7 +442,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v100</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v101</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -1177,7 +1177,11 @@ html+='<button onclick="event.stopPropagation();confirmEditLocked(\''+dk+'\',\''
 }else{
 html+='<button onclick="event.stopPropagation();openCardForm(\''+dk+'\',\''+it.tk+'\')">✏️ Editar</button>';
 }
-if(!isLocked)html+='<button onclick="event.stopPropagation();openDeleteMenu(\''+dk+'\',\''+it.tk+'\')">🗑️ Excluir</button>';
+if(isLocked){
+html+='<button onclick="event.stopPropagation();confirmDeleteLocked(\''+dk+'\',\''+it.tk+'\',\''+esc(it.n).replace(/'/g,"\\'")+'\')">🔒🗑️ Excluir</button>';
+}else{
+html+='<button onclick="event.stopPropagation();openDeleteMenu(\''+dk+'\',\''+it.tk+'\')">🗑️ Excluir</button>';
+}
 html+='<button class="ti-share" onclick="event.stopPropagation();shareItem(\''+dk+'\',\''+it.tk+'\')" aria-label="Compartilhar '+esc(it.n)+'" title="Compartilhar link">📤</button>';
 html+='</div>';
 }
@@ -3299,6 +3303,17 @@ saveDeleted();closeDeleteMenu();renderDays();
 toast('Atividade excluída');
 }
 function closeDeleteMenu(){document.getElementById('deleteMenu')?.classList.remove('show');}
+function confirmDeleteLocked(day,tk,name){
+const menu=document.getElementById('deleteMenu');
+if(!menu)return;
+menu.dataset.day=day;menu.dataset.tk=tk;
+let html='<h3>🔒🗑️ Excluir atividade confirmada</h3>';
+html+='<p style="color:var(--red)"><b>Atenção:</b> "<b>'+name+'</b>" é uma atividade <b>confirmada</b>. Tem certeza que deseja excluí-la?</p>';
+html+='<button class="move-btn" style="background:#e74c3c" onclick="confirmDelete(\''+day+'\',\''+tk+'\')">Sim, excluir</button>';
+html+='<button class="move-cancel" onclick="closeDeleteMenu()">Cancelar</button>';
+menu.querySelector('.move-box').innerHTML=html;
+menu.classList.add('show');
+}
 
 /* ====== CARD CREATION & CATALOG ====== */
 function confirmEditLocked(day,tk,name){
@@ -4876,7 +4891,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=100').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=101').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
