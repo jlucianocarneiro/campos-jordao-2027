@@ -28,6 +28,35 @@
       }
     },
 
+    "tripState": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+
+    "diario": {
+      ".read": "auth != null",
+      "entries": {
+        "$key": {
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['id','text','user'])"
+        }
+      }
+    },
+
+    "locations": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null"
+      }
+    },
+
+    "polls": {
+      ".read": "auth != null",
+      "$pollKey": {
+        ".write": "auth != null"
+      }
+    },
+
     "galeria": {
       ".read": "auth != null",
       "$key": {

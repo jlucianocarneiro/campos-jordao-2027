@@ -442,7 +442,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v101</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v102</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -947,14 +947,33 @@ try{movedItems=JSON.parse(localStorage.getItem('campos-moves'))||[]}catch(e){mov
 try{editedItems=JSON.parse(localStorage.getItem('campos-edits'))||[]}catch(e){editedItems=[]}
 try{deletedItems=JSON.parse(localStorage.getItem('campos-deleted'))||[]}catch(e){deletedItems=[]}
 }
-function saveDone(){try{localStorage.setItem('campos-done',JSON.stringify(doneItems))}catch(e){}}
-function saveMoves(){try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}}
-function saveEdits(){try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}}
+function _fbSave(path,data){if(!fbReady||!fbDB)return;_tripStateIgnore=true;try{fbDB.ref('tripState/'+path).set(data)}catch(e){}setTimeout(()=>{_tripStateIgnore=false},500);}
+function saveDone(){try{localStorage.setItem('campos-done',JSON.stringify(doneItems))}catch(e){}_fbSave('done',doneItems);}
+function saveMoves(){try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}_fbSave('moves',movedItems);}
+function saveEdits(){try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}_fbSave('edits',editedItems);}
 /* Items com duração comprimida entre âncoras — marca visual ⚠️ */
 function getSqueezedKeys(){try{return JSON.parse(localStorage.getItem('campos-squeezed')||'{}');}catch(e){return {};}}
 function saveSqueezedKeys(obj){try{localStorage.setItem('campos-squeezed',JSON.stringify(obj));}catch(e){}}
-function saveDeleted(){try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}}
+function saveDeleted(){try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}_fbSave('deleted',deletedItems);}
 loadTripState();
+
+/* Sincronizar estado do roteiro via Firebase para todos compartilharem o mesmo */
+let _tripStateIgnore=false; /* evitar loop: save→FB→listener→save */
+function initTripStateFirebase(){
+if(!fbReady||!fbDB)return;
+fbDB.ref('tripState').on('value',snap=>{
+if(_tripStateIgnore)return;
+const val=snap.val();
+if(!val)return;
+let changed=false;
+if(val.done){doneItems=val.done;try{localStorage.setItem('campos-done',JSON.stringify(doneItems))}catch(e){}changed=true;}
+if(val.moves){movedItems=val.moves;try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}changed=true;}
+if(val.edits){editedItems=val.edits;try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}changed=true;}
+if(val.deleted){deletedItems=val.deleted;try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}changed=true;}
+if(val.order){userOrder=val.order;try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}changed=true;}
+if(changed)renderDays();
+});
+}
 
 /* ====== USER CARDS (Trello-like) ====== */
 let userCards=[];
@@ -1004,7 +1023,7 @@ loadUserCards();
 /* Per-user card order per day */
 let userOrder={};
 function loadUserOrder(){try{userOrder=JSON.parse(localStorage.getItem('campos-user-order'))||{};}catch(e){userOrder={};}}
-function saveUserOrder(){try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}}
+function saveUserOrder(){try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}_fbSave('order',userOrder);}
 loadUserOrder();
 
 /* ====== EFFECTIVE DAYS ====== */
@@ -4786,6 +4805,7 @@ renderDays();
 initCarousel();
 initToday();
 initCardsFirebase();
+initTripStateFirebase();
 freshWeather().then(()=>{}).catch(()=>showTypicalWeather());
 renderChk();
 renderLocPick();
@@ -4891,7 +4911,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=101').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=102').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
