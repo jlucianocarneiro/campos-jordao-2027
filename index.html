@@ -473,7 +473,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v104</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v105</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -898,11 +898,15 @@ const DAYS={
 {tk:"0830",t:"08:30",n:"Chegada em Guarulhos (GRU)",d:"Desembarque, retirar bagagem e encontrar transfer.",c:"blue",tags:["Confirmado"],x:"",h:"1h",p:""},
 {tk:"0930",t:"09:30",n:"Transfer GRU → Campos do Jordão",d:"~3h de viagem pela SP-123. Paisagem linda da serra!",c:"blue",tags:[],x:"",h:"3h",p:""},
 {tk:"1230",t:"12:30",n:"Check-in + Almoço",d:"Acomodar na hospedagem e almoçar. Descanso breve.",c:"gold",tags:[],x:"",h:"1h30",p:""},
-{tk:"1400",t:"14:00",n:"Portal de Campos do Jordão",d:"Parada rápida para fotos no portal de entrada da cidade.",c:"green",tags:["Gratuito"],x:"",h:"30 min",p:"Portal de Campos do Jordão"},
-{tk:"1430",t:"14:30",n:"Vila Capivari",d:"Passeio a pé pelo centro turístico. Lojas, chocolate, artesanato.",c:"accent",tags:[],x:"",h:"1h30",p:""},
-{tk:"1600",t:"16:00",n:"Parque Capivari + Teleférico",d:"Teleférico do Morro do Elefante com vista panorâmica.",c:"blue",tags:["Comprar"],x:"R$60-70/p",h:"1h15",p:"Teleférico Morro do Elefante"},
-{tk:"1800",t:"18:00",n:"Tempo livre na Vila",d:"Explorar lojas, tomar um café ou chocolate quente.",c:"accent",tags:[],x:"",h:"1h30",p:""},
-{tk:"1930",t:"19:30",n:"Jantar — Baden Baden",d:"Cervejas artesanais premiadas + gastronomia. Reservar! Funciona 19h30-22h.",c:"gold",tags:["Comprar"],x:"R$80-120/p",h:"2h30",p:"Cervejaria Baden Baden"}
+{tk:"1400",t:"14:00",n:"🚗 Capivari → Portal",d:"~9 km. Se o transfer passar pelo portal na chegada, parem lá e pulem este trecho — economiza 40 min.",c:"accent",tags:[],_nav:true,x:"",h:"20 min",p:"Portal de Campos do Jordão"},
+{tk:"1420",t:"14:20",n:"Portal de Campos do Jordão",d:"Parada para a foto clássica no portal de entrada da cidade.",c:"green",tags:["Gratuito"],x:"",h:"20 min",p:"Portal de Campos do Jordão"},
+{tk:"1440",t:"14:40",n:"🚗 Portal → Vila Capivari",d:"~9 km de volta ao centro.",c:"accent",tags:[],_nav:true,x:"",h:"20 min",p:"Vila Capivari"},
+{tk:"1500",t:"15:00",n:"Vila Capivari",d:"Passeio a pé pelo centro turístico. Lojas, chocolate, artesanato.",c:"accent",tags:[],x:"",h:"1h15",p:""},
+{tk:"1615",t:"16:15",n:"🚶 Vila → Parque Capivari",d:"A pé, ali do lado.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Parque Capivari"},
+{tk:"1625",t:"16:25",n:"Parque Capivari + Teleférico",d:"Teleférico do Morro do Elefante com vista panorâmica — a subida leva ~3 min. Na sexta funciona até 20h.",c:"blue",tags:["Comprar"],x:"R$60 cabine · R$30 cadeirinha",h:"1h35",p:"Teleférico Morro do Elefante"},
+{tk:"1800",t:"18:00",n:"Tempo livre na Vila",d:"Explorar lojas, tomar um café ou chocolate quente.",c:"accent",tags:[],x:"",h:"1h15",p:""},
+{tk:"1915",t:"19:15",n:"🚶 Vila → Baden Baden",d:"A pé pela Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"15 min",p:"Cervejaria Baden Baden"},
+{tk:"1930",t:"19:30",n:"Jantar — Baden Baden",d:"Cervejas artesanais premiadas + gastronomia. Na sexta funciona das 11h à 1h — sem pressa, mas reservem.",c:"gold",tags:["Comprar"],x:"R$80-120/p",h:"2h30",p:"Cervejaria Baden Baden"}
 ],
 13:[
 {tk:"0730",t:"07:30",n:"Café da manhã no hotel",d:"Dia cheio pela frente — café reforçado, saída pontual.",c:"gold",tags:[],x:"",h:"45 min",p:""},
@@ -925,11 +929,15 @@ const DAYS={
 ],
 14:[
 {tk:"0830",t:"08:30",n:"Café da manhã no hotel",d:"Último café na serra. Aproveitar!",c:"gold",tags:[],x:"",h:"1h",p:""},
-{tk:"0930",t:"09:30",n:"Boulevard Genève + Compras",d:"Malharias, chocolates, souvenirs. Ótimo para presentes.",c:"accent",tags:[],x:"",h:"1h30",p:"Boulevard Genève"},
-{tk:"1100",t:"11:00",n:"Últimas fotos e mirantes",d:"Aproveitar os mirantes e registrar a viagem.",c:"green",tags:[],x:"",h:"2h",p:""},
-{tk:"1300",t:"13:00",n:"Almoço na Vila Capivari",d:"Último almoço na serra. Sem pressa — voo só às 23:55!",c:"gold",tags:[],x:"",h:"2h30",p:""},
-{tk:"1600",t:"16:00",n:"Saída + Transfer → GRU",d:"Saída do hotel. 3h de viagem de volta a Guarulhos.",c:"blue",tags:[],x:"",h:"3h",p:""},
-{tk:"1930",t:"19:30",n:"Chegada em Guarulhos",d:"Check-in e tempo livre no aeroporto. Jantar no terminal.",c:"blue",tags:[],x:"",h:"4h25",p:""},
+{tk:"0930",t:"09:30",n:"Arrumar malas + check-out",d:"Check-out costuma ser até 12h. Deixem as malas na recepção e aproveitem a manhã livres.",c:"accent",tags:[],x:"",h:"1h",p:""},
+{tk:"1030",t:"10:30",n:"🚶 Hotel → Boulevard Genève",d:"A pé pela Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Boulevard Genève"},
+{tk:"1040",t:"10:40",n:"Boulevard Genève + Compras",d:"Malharias, chocolates, souvenirs. As lojas costumam abrir às 10h — não adianta chegar antes.",c:"accent",tags:[],x:"",h:"1h30",p:"Boulevard Genève"},
+{tk:"1210",t:"12:10",n:"🚶 Boulevard → restaurante",d:"A pé, tudo na Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Vila Capivari"},
+{tk:"1220",t:"12:20",n:"Almoço na Vila Capivari",d:"Último almoço na serra. Sem pressa — voo só às 23:55!",c:"gold",tags:[],x:"",h:"1h40",p:""},
+{tk:"1400",t:"14:00",n:"Últimas compras e café",d:"Chocolate quente, fotos finais e o que faltou comprar.",c:"accent",tags:[],x:"",h:"1h30",p:""},
+{tk:"1530",t:"15:30",n:"Pegar as malas no hotel",d:"Retirar a bagagem da recepção e conferir se não ficou nada no quarto.",c:"accent",tags:[],x:"",h:"30 min",p:""},
+{tk:"1600",t:"16:00",n:"Saída + Transfer → GRU",d:"3h de viagem de volta a Guarulhos. Domingo à noite a Dutra costuma congestionar — por isso a saída cedo.",c:"blue",tags:[],x:"",h:"3h",p:""},
+{tk:"1900",t:"19:00",n:"Chegada em Guarulhos",d:"Check-in, despacho de bagagem e jantar no terminal. Folga grande de propósito, caso o trânsito atrase.",c:"blue",tags:[],x:"",h:"4h55",p:""},
 {tk:"2355",t:"23:55",n:"✈️ Voo GRU → BSB — LA4535",d:"Decolagem às 23:55. Duração 1h45. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
 {tk:"2400",t:"01:40",n:"Chegada em Brasília (BSB)",d:"Desembarque no Aeroporto de Brasília. Fim da viagem! 🏠",c:"blue",tags:["Confirmado"],x:"",h:"30 min",p:""}
 ]
@@ -5117,7 +5125,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=104').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=105').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
