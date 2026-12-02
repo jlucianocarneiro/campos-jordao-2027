@@ -209,6 +209,9 @@ a{color:var(--accent)}
 .ti-weather-alert{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;padding:6px 12px;border-radius:8px;background:#fff3cd;color:#856404;cursor:pointer;margin-top:4px;font-weight:500;border:1px solid #ffc107;min-height:32px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ti-weather-alert{background:#2a2510;color:#d4a745;border-color:#5a4a20}}
 :root[data-theme="dark"] .ti-weather-alert{background:#2a2510;color:#d4a745;border-color:#5a4a20}
+/* Deslocamento: logística, não atração — discreto e compacto */
+.ti-nav{opacity:.78;border-style:dashed}
+.ti-nav .ti-n{font-size:.82rem;font-weight:500}
 .ti-collision{border-color:#e67e22!important;background:linear-gradient(135deg,var(--card) 95%,#f39c1222)!important;box-shadow:0 0 0 2px #e67e2244,var(--shadow)!important}
 .ti-collision::after{content:'⚠️ Horário conflitante';position:absolute;top:4px;right:8px;font-size:.6rem;color:#e67e22;font-weight:600}
 .ti-squeezed{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;padding:6px 12px;border-radius:8px;background:#ffe0e0;color:#a94442;cursor:pointer;margin-top:4px;font-weight:500;border:1px solid #e74c3c;min-height:32px;animation:squeezePulse 2s ease-in-out 3}
@@ -470,7 +473,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v103</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v104</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -902,13 +905,22 @@ const DAYS={
 {tk:"1930",t:"19:30",n:"Jantar — Baden Baden",d:"Cervejas artesanais premiadas + gastronomia. Reservar! Funciona 19h30-22h.",c:"gold",tags:["Comprar"],x:"R$80-120/p",h:"2h30",p:"Cervejaria Baden Baden"}
 ],
 13:[
-{tk:"0830",t:"08:30",n:"Café da manhã no hotel",d:"Aproveitar o café com calma. Dia cheio pela frente!",c:"gold",tags:[],x:"",h:"1h",p:""},
-{tk:"0930",t:"09:30",n:"Ducha de Prata",d:"Quedas d'água cênicas, trilha curta. Gratuito!",c:"green",tags:["Gratuito"],x:"",h:"40 min",p:"Ducha de Prata"},
-{tk:"1030",t:"10:30",n:"Horto Florestal",d:"Parque Estadual: trilhas entre araucárias, lago, natureza.",c:"green",tags:["Comprar"],x:"R$17/p",h:"2h",p:"Horto Florestal"},
-{tk:"1230",t:"12:30",n:"Almoço — Mercearia Campos",d:"Cozinha contemporânea, ambiente charmoso.",c:"gold",tags:[],x:"R$60-100/p",h:"1h30",p:"Mercearia Campos"},
-{tk:"1430",t:"14:30",n:"Pico do Itapeva",d:"Mirante a 2.030m! Vista espetacular do Vale do Paraíba.",c:"green",tags:["Comprar"],x:"R$20/p",h:"1h",p:"Pico do Itapeva"},
-{tk:"1600",t:"16:00",n:"Parque Amantikir",d:"Jardins temáticos inspirados em jardins do mundo.",c:"green",tags:["Comprar"],x:"R$80 (R$40 meia)",h:"2h",p:"Parque Amantikir"},
-{tk:"1830",t:"18:30",n:"Retorno ao hotel",d:"Descanso e banho antes do jantar.",c:"accent",tags:[],x:"",h:"15 min",p:""},
+{tk:"0730",t:"07:30",n:"Café da manhã no hotel",d:"Dia cheio pela frente — café reforçado, saída pontual.",c:"gold",tags:[],x:"",h:"45 min",p:""},
+{tk:"0815",t:"08:15",n:"🚗 Hotel → Pico do Itapeva",_nav:true,d:"~15 km. Últimos 3 km em estrada de terra. Sair cedo para chegar na abertura, às 9h.",c:"accent",tags:[],x:"",h:"45 min",p:"Pico do Itapeva"},
+{tk:"0900",t:"09:00",n:"Pico do Itapeva",d:"Mirante a 2.030m com vista do Vale do Paraíba. De manhã o ar é mais limpo e a vista rende mais. Leve agasalho: venta forte lá em cima. Funciona 9h-17h.",c:"green",tags:["Comprar"],x:"R$20/p",h:"1h",p:"Pico do Itapeva"},
+{tk:"1000",t:"10:00",n:"🚗 Pico do Itapeva → Horto Florestal",_nav:true,d:"~25 km atravessando a cidade de sul a norte.",c:"accent",tags:[],x:"",h:"45 min",p:"Horto Florestal"},
+{tk:"1045",t:"10:45",n:"Horto Florestal",d:"Parque Estadual: trilhas entre araucárias, lago e fauna. Dá para ver macacos e aves pela manhã.",c:"green",tags:["Comprar"],x:"R$17/p",h:"1h15",p:"Horto Florestal"},
+{tk:"1200",t:"12:00",n:"🚗 Horto Florestal → Vila Capivari",_nav:true,d:"~14 km de volta ao centro.",c:"accent",tags:[],x:"",h:"25 min",p:"Vila Capivari"},
+{tk:"1225",t:"12:25",n:"Almoço — Mercearia Campos",d:"Cozinha contemporânea, ambiente charmoso. Sem correria: o Palácio só reabre às 14h.",c:"gold",tags:[],x:"R$60-100/p",h:"1h25",p:"Mercearia Campos"},
+{tk:"1350",t:"13:50",n:"🚗 Capivari → Palácio + senha",_nav:true,d:"~3 km. Chegar antes das 14h: as senhas saem por ordem de chegada, em grupos de até 20 pessoas.",c:"accent",tags:[],x:"",h:"10 min",p:"Palácio Boa Vista"},
+{tk:"1400",t:"14:00",n:"Palácio Boa Vista",d:"Residência de inverno do governador e museu de arte — Portinari, Di Cavalcanti, Tarsila. Visita guiada de ~30 min + jardins. Gratuito. ATENÇÃO: abre 10h-12h e 14h-17h, fecha no almoço.",c:"green",tags:["Gratuito"],x:"",h:"1h",p:"Palácio Boa Vista"},
+{tk:"1500",t:"15:00",n:"🚗 Palácio → Parque Amantikir",_nav:true,d:"~5 km subindo o Alto do Capivari.",c:"accent",tags:[],x:"",h:"15 min",p:"Parque Amantikir"},
+{tk:"1515",t:"15:15",n:"Parque Amantikir",d:"22 jardins temáticos inspirados em jardins do mundo. Fecha às 17h — entrar até 16h.",c:"green",tags:["Comprar"],x:"R$80 (R$40 meia)",h:"1h30",p:"Parque Amantikir"},
+{tk:"1645",t:"16:45",n:"🚗 Amantikir → Ducha de Prata",_nav:true,d:"~8 km descendo em direção ao centro.",c:"accent",tags:[],x:"",h:"20 min",p:"Ducha de Prata"},
+{tk:"1705",t:"17:05",n:"Ducha de Prata",d:"Quedas d'água cênicas, trilha curta e lojinhas de artesanato. Gratuito!",c:"green",tags:["Gratuito"],x:"",h:"30 min",p:"Ducha de Prata"},
+{tk:"1735",t:"17:35",n:"🚗 Ducha de Prata → hotel",_nav:true,d:"~5 km de volta à Vila Capivari.",c:"accent",tags:[],x:"",h:"10 min",p:""},
+{tk:"1745",t:"17:45",n:"Retorno ao hotel",d:"Banho, descanso e troca de roupa. Folga de sobra caso algo atrase durante o dia.",c:"accent",tags:[],x:"",h:"2h",p:""},
+{tk:"1945",t:"19:45",n:"🚶 Hotel → Só Queijo",_nav:true,d:"A pé pela Vila Capivari.",c:"accent",tags:[],x:"",h:"15 min",p:"Só Queijo Fondue"},
 {tk:"2000",t:"20:00",n:"Fondue — Só Queijo",d:"Fondue completo (queijo + carne + chocolate). Reservar! Funciona 20h-23h.",c:"gold",tags:["Comprar"],x:"R$120-160/p",h:"2h30",p:"Só Queijo Fondue"}
 ],
 14:[
@@ -1100,7 +1112,7 @@ eff[dk].sort((a,b)=>{
 const ia=order.indexOf(a.tk),ib=order.indexOf(b.tk);
 if(ia===-1&&ib===-1)return a.tk.localeCompare(b.tk);
 if(ia===-1)return 1;
-if(ib===-1)return 1;
+if(ib===-1)return -1;
 return ia-ib;
 });
 }else{
@@ -1180,7 +1192,7 @@ html+='<span class="tl-hour">'+normalizeTime(it.t)+'</span>';
 if(it.h)html+='<span class="tl-dur">· '+it.h+'</span>';
 html+='</div>';
 }
-html+='<div class="ti '+done+' '+cc+(isLocked?' ti-locked':'')+(hasCollision?' ti-collision':'')+'" onclick="tog(this,event)" data-key="'+key+'" data-tk="'+it.tk+'" data-day="'+dk+'">';
+html+='<div class="ti '+done+' '+cc+(isLocked?' ti-locked':'')+(hasCollision?' ti-collision':'')+(it._nav?' ti-nav':'')+'" onclick="tog(this,event)" data-key="'+key+'" data-tk="'+it.tk+'" data-day="'+dk+'">';
 html+='<div class="ti-top">';
 if(!isLocked)html+='<span class="drag-handle" onclick="event.stopPropagation()" title="Segure 4s para mover"><span class="dh-prog"></span>⠿</span>';
 html+='<div class="ti-check'+(doneItems[key]?' checked':'')+'" onclick="event.stopPropagation();toggleDone(\''+key+'\')"></div>';
@@ -1202,8 +1214,8 @@ if(it._creator)html+='<div class="ti-creator">📝 criado por '+it._creator+'</d
 html+='<div class="ti-d">'+it.d;
 if(it.h)html+='<br><small>⏱ '+it.h+'</small>';
 html+='</div>';
-// ticket chip
-if(it.p){
+// ticket chip — não faz sentido em cartão de deslocamento
+if(it.p&&!it._nav){
 const tkCount=getTicketCount(it.p);
 html+='<div class="ti-tk" onclick="event.stopPropagation();openTickets(\''+encodeURIComponent(it.p)+'\')">📎 Ingressos'+(tkCount?'<span class="tk-count">'+tkCount+'</span>':'')+'</div>';
 }
@@ -5105,7 +5117,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=103').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=104').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
