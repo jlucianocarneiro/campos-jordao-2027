@@ -9,7 +9,7 @@
      CSS e JS do app é inline (PWA single-file).
      ATENÇÃO: se trocar a URL do Ollama nas configurações, o novo host precisa
      ser incluído em connect-src, senão a chamada é bloqueada pelo navegador. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://api.anthropic.com https://api.openai.com https://*.googleapis.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://*.tile.openstreetmap.org https://campos-jordao-2027-default-rtdb.firebaseio.com wss://campos-jordao-2027-default-rtdb.firebaseio.com http://100.68.166.40:11434; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://api.anthropic.com https://api.openai.com https://*.googleapis.com https://api.open-meteo.com https://router.project-osrm.org https://valhalla1.openstreetmap.de https://nominatim.openstreetmap.org https://*.tile.openstreetmap.org https://campos-jordao-2027-default-rtdb.firebaseio.com wss://campos-jordao-2027-default-rtdb.firebaseio.com http://100.68.166.40:11434; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Campos do Jordão 2027</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous"/>
@@ -260,6 +260,34 @@ a{color:var(--accent)}
 .loc-pulse{border-radius:50%;animation:locPulse 2s infinite}
 @keyframes locPulse{0%{box-shadow:0 0 0 0 rgba(26,92,58,.4)}70%{box-shadow:0 0 0 10px rgba(26,92,58,0)}100%{box-shadow:0 0 0 0 rgba(26,92,58,0)}}
 /* ====== ATIVIDADES EXTRAS ====== */
+/* ===== Impressão / Export PDF ===== */
+#printArea{display:none}
+@media print{
+body>*{display:none!important}
+#printArea{display:block!important}
+@page{size:A4;margin:14mm 12mm}
+.pr-doc{font-family:Georgia,'Times New Roman',serif;color:#000;background:#fff;font-size:10pt;line-height:1.35}
+.pr-hd{text-align:center;border-bottom:2.5px solid #1a5c3a;padding-bottom:7px;margin-bottom:14px}
+.pr-hd h1{margin:0;font-size:19pt;color:#1a5c3a;letter-spacing:.3px}
+.pr-sub{font-size:9.5pt;color:#444;margin-top:3px}
+.pr-day{margin-bottom:16px;page-break-inside:avoid}
+.pr-day h2{font-size:12pt;color:#1a5c3a;margin:0 0 6px;padding-bottom:3px;border-bottom:1px solid #c8dcd0}
+.pr-daytag{font-size:8.5pt;color:#666;font-weight:400;font-style:italic}
+.pr-tbl{width:100%;border-collapse:collapse;margin-bottom:5px}
+.pr-tbl th{background:#eef5f1;text-align:left;padding:4px 6px;font-size:8.5pt;border-bottom:1px solid #c8dcd0;font-weight:700}
+.pr-tbl td{padding:5px 6px;border-bottom:1px solid #e4ece7;vertical-align:top;font-size:9.5pt}
+.pr-t{font-weight:700;color:#1a5c3a;white-space:nowrap}
+.pr-c{font-size:8.5pt;color:#555;white-space:nowrap}
+.pr-d{font-size:8.5pt;color:#555;margin-top:2px;line-height:1.3}
+.pr-conf td{background:#f4faf6}
+.pr-lock{font-size:7.5pt;color:#1a5c3a;border:1px solid #1a5c3a;border-radius:3px;padding:0 3px;vertical-align:middle}
+.pr-tot{text-align:right;font-size:9pt;color:#333;font-style:italic}
+.pr-geral{margin:14px 0;padding:8px 10px;border:1.5px solid #1a5c3a;border-radius:4px;font-size:10pt;text-align:center}
+.pr-emg{margin-top:16px;page-break-inside:avoid}
+.pr-emg h2{font-size:12pt;color:#c0392b;margin:0 0 6px;padding-bottom:3px;border-bottom:1px solid #e8c4bf}
+.pr-emg .pr-tbl td{font-size:10pt}
+.pr-ft{margin-top:16px;padding-top:6px;border-top:1px solid #ccc;text-align:center;font-size:8pt;color:#777}
+}
 .atv-hint{font-size:.78rem;color:var(--muted);margin:0 0 10px;line-height:1.4;text-align:center}
 .atv-create-bar{margin-bottom:12px}
 .atv-create-btn{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .1s}
@@ -442,7 +470,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v102</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v103</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -1598,6 +1626,79 @@ return list.map(p=>({...p,dist:hav(loc,p)})).sort((a,b)=>a.dist-b.dist).slice(0,
 }
 const FAR_KM=5;
 function fD(km){return km<1?(km*1000).toFixed(0)+'m':km.toFixed(1)+'km';}
+function fDur(s){const m=Math.round(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+'h'+(r?String(r).padStart(2,'0'):'');}
+
+/* ====== ROTEIRIZAÇÃO (OSRM público + Valhalla como fallback) ======
+   Distância e tempo REAIS por estrada, não linha reta. Cache em memória
+   e localStorage: as rotas do roteiro não mudam, então uma vez basta. */
+const ROUTE_CACHE={};
+function routeCacheKey(a,b,mode){return mode+':'+a.lat.toFixed(4)+','+a.lng.toFixed(4)+'>'+b.lat.toFixed(4)+','+b.lng.toFixed(4);}
+function loadRouteCache(){try{Object.assign(ROUTE_CACHE,JSON.parse(localStorage.getItem('campos-routes')||'{}'));}catch(e){}}
+function saveRouteCache(){try{localStorage.setItem('campos-routes',JSON.stringify(ROUTE_CACHE));}catch(e){}}
+loadRouteCache();
+
+/* mode: 'driving' | 'walking'. Retorna {dist(km), dur(s), geom:[[lat,lng],...]} ou null */
+async function getRoute(a,b,mode){
+mode=mode||'driving';
+const key=routeCacheKey(a,b,mode);
+if(ROUTE_CACHE[key])return ROUTE_CACHE[key];
+if(!navigator.onLine)return null;
+const profile=mode==='walking'?'foot':'driving';
+const ctrl=new AbortController();
+const timer=setTimeout(()=>ctrl.abort(),7000);
+try{
+const url='https://router.project-osrm.org/route/v1/'+profile+'/'+a.lng+','+a.lat+';'+b.lng+','+b.lat+'?overview=full&geometries=geojson';
+const r=await fetch(url,{signal:ctrl.signal});
+clearTimeout(timer);
+if(!r.ok)throw new Error('OSRM '+r.status);
+const d=await r.json();
+const rt=d.routes&&d.routes[0];
+if(!rt)throw new Error('sem rota');
+const out={dist:rt.distance/1000,dur:rt.duration,geom:(rt.geometry&&rt.geometry.coordinates||[]).map(c=>[c[1],c[0]])};
+ROUTE_CACHE[key]=out;saveRouteCache();
+return out;
+}catch(e){
+clearTimeout(timer);
+return await getRouteValhalla(a,b,mode).catch(()=>null);
+}
+}
+
+/* Fallback Valhalla (OSM public). Geometria vem codificada em polyline6. */
+async function getRouteValhalla(a,b,mode){
+const costing=mode==='walking'?'pedestrian':'auto';
+const ctrl=new AbortController();
+const timer=setTimeout(()=>ctrl.abort(),7000);
+try{
+const body={locations:[{lat:a.lat,lon:a.lng},{lat:b.lat,lon:b.lng}],costing:costing,directions_options:{units:'kilometers'}};
+const r=await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctrl.signal});
+clearTimeout(timer);
+if(!r.ok)throw new Error('Valhalla '+r.status);
+const d=await r.json();
+const legs=d.trip&&d.trip.legs;
+if(!legs||!legs.length)throw new Error('sem rota');
+let geom=[];
+for(const lg of legs)geom=geom.concat(decodePolyline6(lg.shape||''));
+const out={dist:d.trip.summary.length,dur:d.trip.summary.time,geom:geom};
+const key=routeCacheKey(a,b,mode);
+ROUTE_CACHE[key]=out;saveRouteCache();
+return out;
+}catch(e){clearTimeout(timer);throw e;}
+}
+
+/* Valhalla usa polyline com precisão 6 (1e6), não 1e5 do padrão Google */
+function decodePolyline6(str){
+const pts=[];let i=0,lat=0,lng=0;
+while(i<str.length){
+let b,shift=0,result=0;
+do{b=str.charCodeAt(i++)-63;result|=(b&0x1f)<<shift;shift+=5;}while(b>=0x20);
+lat+=((result&1)?~(result>>1):(result>>1));
+shift=0;result=0;
+do{b=str.charCodeAt(i++)-63;result|=(b&0x1f)<<shift;shift+=5;}while(b>=0x20);
+lng+=((result&1)?~(result>>1):(result>>1));
+pts.push([lat/1e6,lng/1e6]);
+}
+return pts;
+}
 
 function pickLoc(){return getLoc().catch(()=>GPS_GUIDE);}
 function goLinks(place,userLoc){
@@ -1641,7 +1742,7 @@ distEl.textContent='📍 '+fD(d);
 
 /* ====== MAP ====== */
 const MAP_BOUNDS=[[-22.80,-45.65],[-22.68,-45.52]];
-const MAP={ready:false,map:null,follow:false,watchId:null,myMarker:null};
+const MAP={ready:false,map:null,follow:false,watchId:null,myMarker:null,routeLine:null};
 
 function hiddenPlaces(){
 try{return JSON.parse(localStorage.getItem('campos-hidden-places'))||[]}catch(e){return[]}
@@ -1687,6 +1788,7 @@ const m=L.marker([p.lat,p.lng],{icon:div}).addTo(map);
 let popup='<b>'+p.n+'</b>';
 if(p.esp)popup+='<br><em>'+p.esp+'</em>';
 if(p.addr)popup+='<br><small>'+p.addr+'</small>';
+popup+='<br><a href="#" onclick="event.preventDefault();traceRoute('+p.lat+','+p.lng+',\''+escAttrJs(p.n)+'\')">🧭 Traçar rota daqui</a>';
 popup+='<br><a href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'" target="_blank">Ir com Maps ↗</a>';
 m.bindPopup(popup);
 }
@@ -1720,6 +1822,28 @@ function baseLayer(map){
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
 attribution:'© OpenStreetMap',maxZoom:19
 }).addTo(map);
+}
+
+/* Traça a rota real (OSRM/Valhalla) do GPS até o destino, no mapa */
+async function traceRoute(lat,lng,nome){
+if(!MAP.ready||!MAP.map){toast('Abra o mapa primeiro');return;}
+toast('🧭 Calculando rota…');
+let loc;
+try{loc=await getLoc();}catch(e){toast('Precisa do GPS para traçar a rota');return;}
+const dest={lat:lat,lng:lng};
+const straight=hav(loc,dest);
+const rt=await getRoute(loc,dest,straight<1.5?'walking':'driving');
+if(!rt){toast('Não consegui calcular a rota. Verifique a internet.');return;}
+if(MAP.routeLine){MAP.map.removeLayer(MAP.routeLine);MAP.routeLine=null;}
+MAP.routeLine=L.polyline(rt.geom,{color:'#1a5c3a',weight:5,opacity:.75,dashArray:straight<1.5?'8,8':null}).addTo(MAP.map);
+MAP.map.fitBounds(MAP.routeLine.getBounds(),{padding:[40,40]});
+const modo=straight<1.5?'a pé 🚶':'de carro 🚗';
+MAP.routeLine.bindPopup('<b>'+nome+'</b><br>'+fD(rt.dist)+' · '+fDur(rt.dur)+' '+modo+'<br><a href="#" onclick="event.preventDefault();clearRoute()">✖ Limpar rota</a>').openPopup();
+toast('🧭 '+fD(rt.dist)+' · '+fDur(rt.dur)+' '+modo,5000);
+haptic();
+}
+function clearRoute(){
+if(MAP.routeLine&&MAP.map){MAP.map.removeLayer(MAP.routeLine);MAP.routeLine=null;toast('Rota removida');}
 }
 
 function mapShowMe(){
@@ -2034,6 +2158,8 @@ FUNCIONALIDADES DO APP QUE VOCÊ CONHECE (instrua o viajante quando relevante):
 - DEEP LINKS: botão 📤 em cada atividade para compartilhar link direto no WhatsApp
 - DASHBOARD: resumo do dia no topo de cada página do roteiro (clima, custos, tempo)
 - VOZES GEMINI: vozes 🌐 de alta qualidade via internet (Zephyr, Puck, Kore, Charon, Aoede, Fenrir) — configurar em Info → ⚙️ Configurações da Voz
+- ROTEIRO IMPRESSO: botão 🖨️ na aba Info gera versão para impressão/PDF com os 3 dias, horários, custos e telefones de emergência — backup em papel
+- TRAÇAR ROTA: no mapa, toque em qualquer ponto e escolha "🧭 Traçar rota daqui" — calcula distância e tempo REAIS por estrada (não linha reta), a pé ou de carro
 Quando o viajante perguntar "o que posso fazer no app?" ou algo similar, apresente estas funcionalidades de forma natural. Quando sugerir algo, mencione a funcionalidade relevante (ex: "registre esse momento no Diário 📓").
 
 ${SPOKEN}`;
@@ -2103,15 +2229,22 @@ ans+='\nNa aba Local há os botões de rota para cada lugar.';
 return ans;
 }
 
-function routeAnswer(place,userLoc){
+async function routeAnswer(place,userLoc){
 const d=userLoc?hav(userLoc,place):null;
 let ans=`📍 **${place.n}**\n`;
 if(place.tipo)ans+=`Tipo: ${place.tipo}\n`;
 if(place.addr)ans+=`Endereço: ${place.addr}\n`;
 if(place.esp)ans+=`${place.esp}\n`;
 if(d){
-const modo=d<150?'Vocês já estão bem pertinho!':d<1200?`Dá para ir a pé, uns ${Math.round(d/80)} minutos.`:'Melhor ir de carro.';
-ans+=`Distância: ${fD(d)} — ${modo}\n`;
+/* Rota real por estrada (OSRM/Valhalla); linha reta só como fallback */
+const aPe=d<1.5;
+const rt=userLoc?await getRoute(userLoc,place,aPe?'walking':'driving'):null;
+if(rt){
+ans+=`Rota real: **${fD(rt.dist)}** · ${fDur(rt.dur)} ${aPe?'a pé 🚶':'de carro 🚗'}\n`;
+}else{
+const modo=d<0.15?'Vocês já estão bem pertinho!':aPe?`Dá para ir a pé, uns ${Math.round(d*1000/80)} minutos.`:'Melhor ir de carro.';
+ans+=`Distância em linha reta: ${fD(d)} — ${modo}\n`;
+}
 }
 ans+=`\n[Abrir no Maps](https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng})`;
 return ans;
@@ -2239,7 +2372,7 @@ const place=placeInQuestion(q);
 if(place&&ROUTE_RE.test(q)){
 try{
 const loc=await getLoc().catch(()=>null);
-const ans=routeAnswer(place,loc);
+const ans=await routeAnswer(place,loc);
 chatHistory.push({role:'assistant',content:ans});
 renderChat();saveChat();return;
 }catch(e){}
@@ -2273,7 +2406,7 @@ answer=await callAPI(apiMessages,cfg);
 answer=localAI(q);
 if(!answer&&place){
 const loc=await getLoc().catch(()=>null);
-answer=routeAnswer(place,loc);
+answer=await routeAnswer(place,loc);
 }
 // 5. Fallback
 if(!answer)answer='Não tenho essa informação no banco local. Tente perguntar sobre: pontos turísticos, restaurantes, clima, transporte, hotel, chocolates, cervejarias… Para respostas livres e fotos, configure uma chave de API em Info → Configurações (⚙️).';
@@ -2964,6 +3097,60 @@ localStorage.setItem('campos-tk-counts',JSON.stringify(counts));
 }catch(e){}
 }
 
+/* ====== EXPORT PDF (via print) ======
+   Usa window.print() em vez de biblioteca: zero bytes adicionais, funciona
+   offline sempre, e o navegador oferece "Salvar como PDF" no próprio diálogo. */
+function exportRoteiroPDF(){
+const eff=getEffectiveDays();
+const dayNames={12:'Sexta, 12 de fevereiro de 2027',13:'Sábado, 13 de fevereiro de 2027',14:'Domingo, 14 de fevereiro de 2027'};
+const dayTitles={12:'Chegada',13:'Exploração',14:'Compras e Volta'};
+let h='<div class="pr-doc">';
+h+='<div class="pr-hd"><h1>Campos do Jordão 2027</h1><div class="pr-sub">12 a 14 de fevereiro · Serra da Mantiqueira · 3 casais</div></div>';
+
+let totalGeral=0;
+for(const dk of Object.keys(eff)){
+const items=eff[dk]||[];
+if(!items.length)continue;
+h+='<div class="pr-day">';
+h+='<h2>'+(dayNames[dk]||'Dia '+dk)+' <span class="pr-daytag">'+(dayTitles[dk]||'')+'</span></h2>';
+h+='<table class="pr-tbl"><thead><tr><th style="width:52px">Hora</th><th>Atividade</th><th style="width:58px">Duração</th><th style="width:92px">Custo</th></tr></thead><tbody>';
+let custoDia=0;
+for(const it of items){
+const conf=it.tags&&it.tags.includes('Confirmado');
+h+='<tr'+(conf?' class="pr-conf"':'')+'>';
+h+='<td class="pr-t">'+(normalizeTime(it.t)||'—')+'</td>';
+h+='<td><b>'+esc(it.n)+'</b>'+(conf?' <span class="pr-lock">confirmado</span>':'');
+if(it.d)h+='<div class="pr-d">'+esc(it.d)+'</div>';
+h+='</td>';
+h+='<td class="pr-c">'+esc(it.h||'—')+'</td>';
+h+='<td class="pr-c">'+esc(it.x||'—')+'</td>';
+h+='</tr>';
+if(it.x){const m=String(it.x).match(/R\$\s*([\d.,]+)/);if(m)custoDia+=parseFloat(m[1].replace(/\./g,'').replace(',','.'))||0;}
+}
+h+='</tbody></table>';
+if(custoDia>0){totalGeral+=custoDia;h+='<div class="pr-tot">Estimativa do dia: a partir de R$ '+custoDia.toFixed(0)+' por pessoa</div>';}
+h+='</div>';
+}
+
+if(totalGeral>0)h+='<div class="pr-geral">Estimativa dos 3 dias: <b>a partir de R$ '+totalGeral.toFixed(0)+' por pessoa</b><br><span style="font-size:8.5pt;color:#555">Soma o menor valor de cada faixa, apenas de atividades com custo informado. Não inclui hospedagem, transporte nem compras.</span></div>';
+
+h+='<div class="pr-emg"><h2>Emergência</h2><table class="pr-tbl"><tbody>';
+h+='<tr><td>SAMU</td><td><b>192</b></td></tr>';
+h+='<tr><td>Bombeiros</td><td><b>193</b></td></tr>';
+h+='<tr><td>Polícia Militar</td><td><b>190</b></td></tr>';
+h+='<tr><td>Hospital de Campos do Jordão</td><td><b>(12) 3664-3855</b></td></tr>';
+h+='<tr><td>UPA 24h</td><td><b>(12) 3662-1270</b></td></tr>';
+h+='</tbody></table></div>';
+
+h+='<div class="pr-ft">Gerado em '+new Date().toLocaleDateString('pt-BR')+' · Guia Campos do Jordão 2027</div>';
+h+='</div>';
+
+let el=document.getElementById('printArea');
+if(!el){el=document.createElement('div');el.id='printArea';document.body.appendChild(el);}
+el.innerHTML=h;
+setTimeout(()=>{window.print();},120);
+}
+
 function renderInfo(){
 const sec=document.getElementById('sec-info');
 if(!sec)return;
@@ -3040,6 +3227,13 @@ html+='<div class="info-card"><div class="cfg-row"><label>Lembrar atividades (15
 // Badges
 html+='<h2>🏆 Conquistas</h2>';
 html+='<div id="badgesArea"></div>';
+
+// Export PDF
+html+='<h2>🖨️ Roteiro impresso</h2>';
+html+='<div class="info-card">';
+html+='<p style="font-size:.8rem;color:var(--muted);margin:0 0 10px;line-height:1.4">Gera uma versão para impressão com os 3 dias, horários, custos e telefones de emergência. Backup em papel que funciona sem bateria.</p>';
+html+='<button class="atv-create-btn" onclick="exportRoteiroPDF()">🖨️ Gerar PDF do roteiro</button>';
+html+='</div>';
 
 // Contatos de emergência
 html+='<h2>🆘 Emergência</h2>';
@@ -4868,7 +5062,7 @@ function clearAppCache(){
 const btn=document.querySelector('.cache-btn');
 if(btn){btn.textContent='⏳...';btn.disabled=true;}
 /* Preservar dados do usuário antes de limpar cache do SW */
-const KEEP_KEYS=['campos-ai-config','campos-user','campos-chat','campos-disc','campos-done','campos-moves','campos-edits','campos-deleted','campos-firebase-uid','campos-user-cards','campos-user-order','campos-diary','campos-badges','campos-notif','campos-squeezed','campos-pack','campos-packoff','campos-packextra','campos-packwho','campos-weather','campos-hidden-places','campos-voz','campos-voice','campos-voice-rate','campos-auto-read','campos-tk-counts','campos-theme'];
+const KEEP_KEYS=['campos-ai-config','campos-user','campos-chat','campos-disc','campos-done','campos-moves','campos-edits','campos-deleted','campos-firebase-uid','campos-user-cards','campos-user-order','campos-diary','campos-badges','campos-notif','campos-squeezed','campos-pack','campos-packoff','campos-packextra','campos-packwho','campos-weather','campos-hidden-places','campos-voz','campos-voice','campos-voice-rate','campos-auto-read','campos-tk-counts','campos-theme','campos-routes'];
 const backup={};
 KEEP_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)backup[k]=v;}catch(e){}});
 if('serviceWorker' in navigator){
@@ -4911,7 +5105,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=102').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=103').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
