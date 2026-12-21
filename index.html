@@ -473,7 +473,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v105</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v106</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -933,13 +933,13 @@ const DAYS={
 {tk:"1030",t:"10:30",n:"🚶 Hotel → Boulevard Genève",d:"A pé pela Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Boulevard Genève"},
 {tk:"1040",t:"10:40",n:"Boulevard Genève + Compras",d:"Malharias, chocolates, souvenirs. As lojas costumam abrir às 10h — não adianta chegar antes.",c:"accent",tags:[],x:"",h:"1h30",p:"Boulevard Genève"},
 {tk:"1210",t:"12:10",n:"🚶 Boulevard → restaurante",d:"A pé, tudo na Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Vila Capivari"},
-{tk:"1220",t:"12:20",n:"Almoço na Vila Capivari",d:"Último almoço na serra. Sem pressa — voo só às 23:55!",c:"gold",tags:[],x:"",h:"1h40",p:""},
+{tk:"1220",t:"12:20",n:"Almoço na Vila Capivari",d:"Último almoço na serra. Sem pressa — voo só às 23:15!",c:"gold",tags:[],x:"",h:"1h40",p:""},
 {tk:"1400",t:"14:00",n:"Últimas compras e café",d:"Chocolate quente, fotos finais e o que faltou comprar.",c:"accent",tags:[],x:"",h:"1h30",p:""},
 {tk:"1530",t:"15:30",n:"Pegar as malas no hotel",d:"Retirar a bagagem da recepção e conferir se não ficou nada no quarto.",c:"accent",tags:[],x:"",h:"30 min",p:""},
 {tk:"1600",t:"16:00",n:"Saída + Transfer → GRU",d:"3h de viagem de volta a Guarulhos. Domingo à noite a Dutra costuma congestionar — por isso a saída cedo.",c:"blue",tags:[],x:"",h:"3h",p:""},
-{tk:"1900",t:"19:00",n:"Chegada em Guarulhos",d:"Check-in, despacho de bagagem e jantar no terminal. Folga grande de propósito, caso o trânsito atrase.",c:"blue",tags:[],x:"",h:"4h55",p:""},
-{tk:"2355",t:"23:55",n:"✈️ Voo GRU → BSB — LA4535",d:"Decolagem às 23:55. Duração 1h45. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
-{tk:"2400",t:"01:40",n:"Chegada em Brasília (BSB)",d:"Desembarque no Aeroporto de Brasília. Fim da viagem! 🏠",c:"blue",tags:["Confirmado"],x:"",h:"30 min",p:""}
+{tk:"1900",t:"19:00",n:"Chegada em Guarulhos",d:"Check-in, despacho de bagagem e jantar no terminal. Folga grande de propósito, caso o trânsito atrase.",c:"blue",tags:[],x:"",h:"4h15",p:""},
+{tk:"2355",t:"23:15",n:"✈️ Voo GRU → BSB — LA4535",d:"Decolagem às 23:15 (antecipada pela LATAM; antes era 23:55). Duração 1h45. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
+{tk:"2400",t:"01:00",n:"Chegada em Brasília (BSB)",d:"Desembarque no Aeroporto de Brasília, já na segunda-feira. Fim da viagem! 🏠",c:"blue",tags:["Confirmado"],x:"",h:"30 min",p:""}
 ]
 };
 
@@ -4050,7 +4050,7 @@ const dur=parseDur(it.h);
 if(isFixed&&origMin!==null){
 /* Âncora: horário IMUTÁVEL. */
 /* Se cursor > âncora: items livres antes da âncora estão espremidos — squeeze será detectado */
-/* Se cruza meia-noite (01:40 após 23:55): +1440 */
+/* Se cruza meia-noite (01:00 após 23:15): +1440 */
 const anchorMin=origMin<cursor&&origMin<360?origMin+1440:origMin;
 /* Âncora define o cursor — respeitando seu horário fixo */
 cursor=anchorMin+dur;
@@ -5125,7 +5125,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=105').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=106').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
