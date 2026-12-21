@@ -473,7 +473,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v106</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v107</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -938,7 +938,7 @@ const DAYS={
 {tk:"1530",t:"15:30",n:"Pegar as malas no hotel",d:"Retirar a bagagem da recepção e conferir se não ficou nada no quarto.",c:"accent",tags:[],x:"",h:"30 min",p:""},
 {tk:"1600",t:"16:00",n:"Saída + Transfer → GRU",d:"3h de viagem de volta a Guarulhos. Domingo à noite a Dutra costuma congestionar — por isso a saída cedo.",c:"blue",tags:[],x:"",h:"3h",p:""},
 {tk:"1900",t:"19:00",n:"Chegada em Guarulhos",d:"Check-in, despacho de bagagem e jantar no terminal. Folga grande de propósito, caso o trânsito atrase.",c:"blue",tags:[],x:"",h:"4h15",p:""},
-{tk:"2355",t:"23:15",n:"✈️ Voo GRU → BSB — LA4535",d:"Decolagem às 23:15 (antecipada pela LATAM; antes era 23:55). Duração 1h45. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
+{tk:"2355",t:"23:15",n:"✈️ Voo GRU → BSB — LA4535",d:"Decolagem às 23:15 — atenção: a LATAM antecipou este voo em 40 min. Duração 1h45. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
 {tk:"2400",t:"01:00",n:"Chegada em Brasília (BSB)",d:"Desembarque no Aeroporto de Brasília, já na segunda-feira. Fim da viagem! 🏠",c:"blue",tags:["Confirmado"],x:"",h:"30 min",p:""}
 ]
 };
@@ -5125,7 +5125,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=106').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=107').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
