@@ -473,7 +473,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v107</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v108</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -2305,7 +2305,7 @@ if(provider==='gemini'){
 const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',{
 method:'POST',
 headers:{'Content-Type':'application/json','x-goog-api-key':key},
-body:JSON.stringify({contents:messages.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),systemInstruction:{parts:[{text:buildSystemPrompt()}]}})
+body:JSON.stringify({contents:messages.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),systemInstruction:{parts:[{text:buildSystemPrompt()}]},generationConfig:{maxOutputTokens:8192}})
 });
 await checkResp(r,'Gemini');
 const data=await r.json();
@@ -2436,6 +2436,7 @@ typingDiv.remove();
 chatHistory.push({role:'assistant',content:answer});
 renderChat();saveChat();
 if(getAutoRead())readAloud(answer);
+else preWarmTTS(answer);
 }catch(e){
 typingDiv.remove();
 chatHistory.push({role:'assistant',content:apiError(e)});
@@ -2456,7 +2457,8 @@ let text=msg.content
 .replace(/_(.+?)_/g,'<em>$1</em>')
 .replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2" target="_blank">$1</a>')
 .replace(/\n/g,'<br>');
-const speakBtn=cls==='bot'?'<button class="chat-speak" onclick="readAloud(chatHistory['+mi+'].content)" title="Ouvir resposta">🔊</button>':'';
+const shareBtn=(cls==='bot'&&typeof navigator!=='undefined'&&navigator.share)?'<button class="chat-speak" onclick="shareAudio(chatHistory['+mi+'].content)" title="Compartilhar áudio">📤</button>':'';
+const speakBtn=cls==='bot'?'<button class="chat-speak" onclick="readAloud(chatHistory['+mi+'].content)" title="Ouvir resposta">🔊</button>'+shareBtn:'';
 html+='<div class="chat-msg '+cls+'"><div class="chat-bubble">'+text+speakBtn+'</div></div>';
 }
 chatBox.innerHTML=html;
@@ -3017,6 +3019,74 @@ function readAloud(text){
 if(TTS.chunks.length){ttsStop();return;}
 unlockTTS();
 setTimeout(()=>speak(text),100);
+}
+
+/* ── PCM-to-WAV conversion for sharing ── */
+function pcmToWav(audioBuffer){
+const nCh=audioBuffer.numberOfChannels,rate=audioBuffer.sampleRate,len=audioBuffer.length;
+const samples=new Float32Array(len);
+for(let c=0;c<nCh;c++){const ch=audioBuffer.getChannelData(c);for(let i=0;i<len;i++)samples[i]+=ch[i]/nCh;}
+const bps=16,byteRate=rate*bps/8,dataLen=len*bps/8,bufLen=44+dataLen;
+const buf=new ArrayBuffer(bufLen),v=new DataView(buf);
+function wr(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+wr(0,'RIFF');v.setUint32(4,bufLen-8,true);wr(8,'WAVE');wr(12,'fmt ');
+v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+v.setUint32(24,rate,true);v.setUint32(28,byteRate,true);v.setUint16(32,bps/8,true);v.setUint16(34,bps,true);
+wr(36,'data');v.setUint32(40,dataLen,true);
+let off=44;for(let i=0;i<len;i++){const s=Math.max(-1,Math.min(1,samples[i]));v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2;}
+return new Blob([buf],{type:'audio/wav'});
+}
+
+/* ── TTS audio cache (prevents duplicate API calls) ── */
+const ttsCache=new Map();
+const TTS_CACHE_MAX=20;
+function ttsCacheKey(text){return speechText(text).slice(0,200);}
+function ttsCacheGet(text){const k=ttsCacheKey(text);return ttsCache.has(k)?ttsCache.get(k):null;}
+function ttsCacheSet(text,promise){const k=ttsCacheKey(text);if(ttsCache.size>=TTS_CACHE_MAX){const first=ttsCache.keys().next().value;ttsCache.delete(first);}ttsCache.set(k,promise);}
+
+/* ── Generate TTS audio and return AudioBuffer (cached) ── */
+async function generateTTSAudio(text){
+const cached=ttsCacheGet(text);
+if(cached)return cached;
+const engine=ttsEngine();
+if(!engine.startsWith('gemini:'))return null;
+const voiceKey=engine.slice(7);
+const p=geminiTTS(speechText(text),voiceKey);
+ttsCacheSet(text,p);
+try{return await p;}catch(e){ttsCache.delete(ttsCacheKey(text));throw e;}
+}
+
+/* ── Share audio via WhatsApp / Web Share API Level 2 ── */
+async function shareAudio(text){
+const engine=ttsEngine();
+if(!engine.startsWith('gemini:')){toast('Compartilhamento de áudio requer voz Gemini online.');return;}
+toast('🎙️ Gerando áudio…');
+try{
+const buf=await generateTTSAudio(text);
+const wav=pcmToWav(buf);
+const file=new File([wav],'guia-campos.wav',{type:'audio/wav'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({files:[file],title:'Guia Campos do Jordão',text:'🎙️ Resposta do Guia de IA'});
+}else{
+/* Fallback: download */
+const url=URL.createObjectURL(wav);
+const a=document.createElement('a');a.href=url;a.download='guia-campos.wav';a.click();
+URL.revokeObjectURL(url);
+toast('📥 Áudio baixado (compartilhamento não suportado neste navegador)');
+}
+}catch(e){
+if(e.name==='AbortError')return;
+console.warn('shareAudio error:',e);
+toast('Erro ao gerar áudio: '+e.message);
+}
+}
+
+/* ── Pre-warm TTS cache after bot reply ── */
+function preWarmTTS(text){
+const engine=ttsEngine();
+if(!engine.startsWith('gemini:'))return;
+if(!getAutoRead()&&ttsCacheGet(text))return;
+generateTTSAudio(text).catch(()=>{});
 }
 
 function selectVoice(voiceName){
@@ -5125,7 +5195,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=107').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=108').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
