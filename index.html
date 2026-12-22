@@ -457,7 +457,8 @@ textarea.cf-input{min-height:50px;resize:vertical}
 .chat-msg.user .chat-bubble{background:var(--chat-user);border-bottom-right-radius:4px}
 .chat-msg.bot .chat-bubble{background:var(--chat-ai);border-bottom-left-radius:4px;position:relative}
 .chat-speak{position:absolute;bottom:4px;right:6px;background:none;border:none;cursor:pointer;font-size:.7rem;opacity:.4;padding:2px 4px;border-radius:4px;transition:opacity .15s;line-height:1}
-.chat-speak:hover,.chat-speak:active{opacity:.8;background:rgba(0,0,0,.05)}
+.chat-share{right:30px}
+.chat-speak:hover,.chat-speak:active,.chat-share:hover,.chat-share:active{opacity:.8;background:rgba(0,0,0,.05)}
 .chat-msg.typing .chat-bubble{opacity:.7}
 .chat-photo,.chat-mic,.chat-tts{background:var(--card)!important;color:var(--text)!important;border:1.5px solid var(--border)!important}
 .chat-send{background:var(--accent)!important;color:#fff!important}
@@ -469,11 +470,23 @@ textarea.cf-input{min-height:50px;resize:vertical}
 /* Skeleton loading */
 /* Responsive tweaks */
 @media(min-width:600px){.days{max-width:900px;margin:0 auto}.dp{max-width:900px;margin:0 auto}.move-box{border-radius:20px;margin:auto}.sec{max-width:900px;margin:0 auto}.atv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}}
+/* Undo/Save floating bar */
+.undo-bar{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:8px 14px;box-shadow:0 4px 20px rgba(0,0,0,.18);z-index:600;animation:undoIn .25s ease}
+@keyframes undoIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.undo-bar button{border:none;border-radius:10px;padding:8px 18px;font-size:.85rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.undo-bar .ub-undo{background:var(--bg);color:var(--text);border:1.5px solid var(--border)}
+.undo-bar .ub-save{background:var(--accent);color:#fff}
+.undo-bar .ub-timer{font-size:.7rem;color:var(--muted);align-self:center;min-width:24px;text-align:center}
+/* AI validation alert */
+.ai-alert{margin:6px 16px;padding:10px 14px;border-radius:12px;font-size:.82rem;line-height:1.4;border-left:4px solid #f59e0b;background:rgba(245,158,11,.08);color:var(--text)}
+.ai-alert.ok{border-left-color:#22c55e;background:rgba(34,197,94,.08)}
+.ai-alert.warn{border-left-color:#f59e0b}
+.ai-alert.error{border-left-color:#ef4444;background:rgba(239,68,68,.08)}
 </style>
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v109</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v110</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -1018,7 +1031,7 @@ if(val.done){doneItems=val.done;try{localStorage.setItem('campos-done',JSON.stri
 if(val.moves){movedItems=val.moves;try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}changed=true;}
 if(val.edits){editedItems=val.edits;try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}changed=true;}
 if(val.deleted){deletedItems=val.deleted;try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}changed=true;}
-if(val.order){userOrder=val.order;try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}changed=true;}
+if(val.order){userOrder=val.order;try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}sanitizeUserOrder();changed=true;}
 if(changed)renderDays();
 });
 }
@@ -1073,6 +1086,76 @@ let userOrder={};
 function loadUserOrder(){try{userOrder=JSON.parse(localStorage.getItem('campos-user-order'))||{};}catch(e){userOrder={};}}
 function saveUserOrder(){try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}_fbSave('order',userOrder);}
 loadUserOrder();
+
+/* Sanitize: clear userOrder entries that produce non-chronological sequence */
+function sanitizeUserOrder(){
+let dirty=false;
+for(const dk of Object.keys(userOrder)){
+const ord=userOrder[dk];
+if(!ord||!ord.length)continue;
+/* check if order is already chronological */
+let ok=true;
+for(let i=1;i<ord.length;i++){if(ord[i]<ord[i-1]){ok=false;break;}}
+if(!ok){delete userOrder[dk];dirty=true;}
+}
+if(dirty)saveUserOrder();
+}
+sanitizeUserOrder();
+
+/* ====== UNDO / SAVE BAR ====== */
+let _undoSnap=null,_undoTimer=null,_undoBar=null,_undoCountdown=0;
+function takeSnapshot(){
+return{userOrder:JSON.parse(JSON.stringify(userOrder)),editedItems:JSON.parse(JSON.stringify(editedItems)),movedItems:JSON.parse(JSON.stringify(movedItems)),deletedItems:[...deletedItems],userCards:JSON.parse(JSON.stringify(userCards))};
+}
+function restoreSnapshot(s){
+userOrder=JSON.parse(JSON.stringify(s.userOrder));editedItems=JSON.parse(JSON.stringify(s.editedItems));movedItems=JSON.parse(JSON.stringify(s.movedItems));deletedItems=[...s.deletedItems];userCards=JSON.parse(JSON.stringify(s.userCards));
+saveUserOrder();try{localStorage.setItem('campos-edited',JSON.stringify(editedItems))}catch(e){}
+try{localStorage.setItem('campos-moved',JSON.stringify(movedItems))}catch(e){}
+try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}
+try{localStorage.setItem('campos-user-cards',JSON.stringify(userCards))}catch(e){}
+_fbSave('edits',editedItems);_fbSave('moves',movedItems);_fbSave('deleted',deletedItems);
+renderDays();
+}
+function showUndoBar(dayKey){
+hideUndoBar();
+_undoCountdown=30;
+const bar=document.createElement('div');bar.className='undo-bar';bar.id='undo-bar';
+bar.innerHTML='<button class="ub-undo" onclick="doUndo()">↩ Desfazer</button><span class="ub-timer">30s</span><button class="ub-save" onclick="doSave()">✓ Salvar</button>';
+document.body.appendChild(bar);_undoBar=bar;
+_undoTimer=setInterval(()=>{
+_undoCountdown--;
+const sp=bar.querySelector('.ub-timer');if(sp)sp.textContent=_undoCountdown+'s';
+if(_undoCountdown<=0)doSave();
+},1000);
+/* AI validation */
+if(dayKey)validateWithAI(dayKey);
+}
+function hideUndoBar(){if(_undoTimer){clearInterval(_undoTimer);_undoTimer=null;}const el=document.getElementById('undo-bar');if(el)el.remove();_undoBar=null;}
+function doUndo(){if(_undoSnap){restoreSnapshot(_undoSnap);_undoSnap=null;toast('↩ Alteração desfeita');hideUndoBar();document.querySelectorAll('.ai-alert').forEach(e=>e.remove());}}
+function doSave(){_undoSnap=null;hideUndoBar();toast('✓ Alterações salvas');document.querySelectorAll('.ai-alert').forEach(e=>e.remove());}
+function beforeChange(){_undoSnap=takeSnapshot();}
+function afterChange(dayKey){showUndoBar(dayKey);}
+
+/* ====== AI VALIDATION ====== */
+async function validateWithAI(dk){
+if(!dk)return;
+const eff=getEffectiveDays();const items=eff[dk];if(!items||!items.length)return;
+const dayLabel={'d1':'Quinta 12/02','d2':'Sexta 13/02','d3':'Sábado 14/02','d0':'Extras'}[dk]||dk;
+const summary=items.map(it=>`${it.t||'--:--'} ${it.n} (${it.h||'?'}) [${(it.tags||[]).join(',')}]`).join('\n');
+const prompt=`Você é o assistente do Guia Campos do Jordão 2027. Analise o roteiro do dia ${dayLabel}:\n${summary}\n\nVerifique:\n1. Conflitos de horário (sobreposições)\n2. Atividades em horários fora do funcionamento\n3. Tempo insuficiente entre atividades considerando deslocamento\n4. Problemas de sequência lógica\n\nResponda APENAS com alertas concisos. Se tudo estiver OK, diga "✅ Roteiro OK". Máximo 3 linhas.`;
+try{
+const cfg=getConfig();if(!cfg.key)return;
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${cfg.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:200}})});
+if(!r.ok)return;
+const j=await r.json();const txt=j.candidates?.[0]?.content?.parts?.[0]?.text;
+if(!txt)return;
+const isOk=txt.includes('✅');
+const alertDiv=document.createElement('div');alertDiv.className='ai-alert '+(isOk?'ok':'warn');alertDiv.textContent='🤖 '+txt;
+/* Insert after the day header */
+const dayEl=document.querySelector(`[data-day="${dk}"]`);
+if(dayEl){const parent=dayEl.closest('.dp');if(parent){const existing=parent.querySelector('.ai-alert');if(existing)existing.remove();parent.insertBefore(alertDiv,dayEl.nextSibling);}}
+}catch(e){console.warn('AI validation error:',e);}
+}
 
 /* ====== EFFECTIVE DAYS ====== */
 function getEffectiveDays(){
@@ -2457,7 +2540,7 @@ let text=msg.content
 .replace(/_(.+?)_/g,'<em>$1</em>')
 .replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2" target="_blank">$1</a>')
 .replace(/\n/g,'<br>');
-const shareBtn=cls==='bot'?'<button class="chat-speak" onclick="shareAudio(chatHistory['+mi+'].content)" title="Salvar/Compartilhar áudio">📤</button>':'';
+const shareBtn=cls==='bot'?'<button class="chat-speak chat-share" onclick="shareAudio(chatHistory['+mi+'].content)" title="Salvar/Compartilhar áudio">📤</button>':'';
 const speakBtn=cls==='bot'?'<button class="chat-speak" onclick="readAloud(chatHistory['+mi+'].content)" title="Ouvir resposta">🔊</button>'+shareBtn:'';
 html+='<div class="chat-msg '+cls+'"><div class="chat-bubble">'+text+speakBtn+'</div></div>';
 }
@@ -3559,6 +3642,7 @@ menu.classList.add('show');
 }
 function saveEdit(day,tk){
 if(!guardEdit())return;
+beforeChange();
 const n=document.getElementById('editName')?.value?.trim();
 const t=normalizeTime(document.getElementById('editTime')?.value?.trim());
 const d=document.getElementById('editDesc')?.value?.trim();
@@ -3582,6 +3666,7 @@ saveEdits();closeEditMenu();
 recalcTimes(day);
 renderDays();
 toast('Atividade atualizada');haptic();
+afterChange(day);
 }
 function closeEditMenu(){document.getElementById('editMenu')?.classList.remove('show');}
 
@@ -3603,9 +3688,11 @@ menu.querySelector('.move-box').innerHTML=html;
 menu.classList.add('show');
 }
 function confirmDelete(day,tk){
+beforeChange();
 deletedItems.push(day+'-'+tk);
 saveDeleted();closeDeleteMenu();renderDays();
 toast('Atividade excluída');
+afterChange(day);
 }
 function closeDeleteMenu(){document.getElementById('deleteMenu')?.classList.remove('show');}
 function confirmDeleteLocked(day,tk,name){
@@ -3851,6 +3938,7 @@ list.innerHTML=html;
 
 function addFromCatalog(tk,toDay,isFree){
 if(!guardEdit())return;
+beforeChange();
 const user=getDiscUser();
 if(!user){ensureUserName(()=>addFromCatalog(tk,toDay,isFree));return;}
 let src;
@@ -3869,6 +3957,7 @@ closeCatalog();
 renderDays();
 renderAtividades();
 toast(src.n+' → dia '+toDay);
+afterChange(toDay);
 }
 
 /* ====== DRAG & DROP (Trello-like, instant on handle) ====== */
@@ -4203,6 +4292,7 @@ if(!tl){_dg.active=false;_dgCleanup();return;}
 /* Prevent dragging a locked (Confirmado) item — only free items can be repositioned */
 const draggedEl=tl.querySelector('.ti[data-tk="'+_dg.tk+'"]')||document.querySelector('.ti[data-tk="'+_dg.tk+'"]');
 if(draggedEl&&draggedEl.classList.contains('ti-locked')){_dg.active=false;_dgCleanup();toast('🔒 Atividade confirmada não pode ser movida');return;}
+beforeChange();
 const cards=[...tl.querySelectorAll('.ti')].map(c=>c.dataset.tk).filter(t=>t!==_dg.tk);
 if(targetTi&&targetTi.dataset.tk!==_dg.tk){
 const idx=cards.indexOf(targetTi.dataset.tk);
@@ -4233,6 +4323,7 @@ _dg.active=false;
 _dgCleanup();
 renderDays();
 toast('Atividade movida');haptic(50);
+afterChange(targetDay);
 }
 
 function _dgCleanup(){
@@ -5258,7 +5349,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=109').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=110').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
