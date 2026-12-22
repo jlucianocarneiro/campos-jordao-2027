@@ -473,7 +473,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v108</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v109</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -2457,7 +2457,7 @@ let text=msg.content
 .replace(/_(.+?)_/g,'<em>$1</em>')
 .replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2" target="_blank">$1</a>')
 .replace(/\n/g,'<br>');
-const shareBtn=(cls==='bot'&&typeof navigator!=='undefined'&&navigator.share)?'<button class="chat-speak" onclick="shareAudio(chatHistory['+mi+'].content)" title="Compartilhar áudio">📤</button>':'';
+const shareBtn=cls==='bot'?'<button class="chat-speak" onclick="shareAudio(chatHistory['+mi+'].content)" title="Salvar/Compartilhar áudio">📤</button>':'';
 const speakBtn=cls==='bot'?'<button class="chat-speak" onclick="readAloud(chatHistory['+mi+'].content)" title="Ouvir resposta">🔊</button>'+shareBtn:'';
 html+='<div class="chat-msg '+cls+'"><div class="chat-bubble">'+text+speakBtn+'</div></div>';
 }
@@ -3558,6 +3558,7 @@ if(sel&&cust){sel.style.display='none';cust.style.display='block';}
 menu.classList.add('show');
 }
 function saveEdit(day,tk){
+if(!guardEdit())return;
 const n=document.getElementById('editName')?.value?.trim();
 const t=normalizeTime(document.getElementById('editTime')?.value?.trim());
 const d=document.getElementById('editDesc')?.value?.trim();
@@ -3585,6 +3586,7 @@ toast('Atividade atualizada');haptic();
 function closeEditMenu(){document.getElementById('editMenu')?.classList.remove('show');}
 
 function openDeleteMenu(day,tk){
+if(!guardEdit())return;
 const menu=document.getElementById('deleteMenu');
 if(!menu)return;
 const eff=getEffectiveDays();
@@ -3623,6 +3625,7 @@ function confirmEditLocked(day,tk,name){
 askConfirm(name+' é uma atividade confirmada (horário fixo). Editar pode afetar o planejamento.',()=>{openCardForm(day,tk);},{icon:'🔒',iconType:'warn',title:'Editar atividade confirmada',yesLabel:'Editar mesmo assim'});
 }
 function openCardForm(day,editTk){
+if(!guardEdit())return;
 const ov=document.getElementById('cardFormOverlay');
 if(!ov)return;
 ov.dataset.day=day;
@@ -3847,6 +3850,7 @@ list.innerHTML=html;
 }
 
 function addFromCatalog(tk,toDay,isFree){
+if(!guardEdit())return;
 const user=getDiscUser();
 if(!user){ensureUserName(()=>addFromCatalog(tk,toDay,isFree));return;}
 let src;
@@ -3881,6 +3885,7 @@ function _dgHoldStart(e){
 const handle=e.target.closest('.drag-handle');
 const ti=handle?.closest('.ti');
 if(!ti)return;
+if(!canEdit()){toast('🔒 Edição bloqueada — apenas o dispositivo do administrador pode alterar o roteiro',4000);return;}
 e.stopPropagation();
 const pt=e.touches?e.touches[0]:e;
 _dg.el=ti;_dg.day=ti.dataset.day;_dg.tk=ti.dataset.tk;
@@ -5128,13 +5133,71 @@ try{const cards=JSON.parse(localStorage.getItem('campos-user-cards')||'{}');dele
 renderAtividades();toast('🗑️ Card excluído');
 });
 }
-function showAdminPanel(){
+/* ====== DEVICE LOCK & ADMIN PANEL ====== */
+function isDeviceLocked(){
+try{const v=localStorage.getItem('campos-device-lock');return v==='1';}catch(e){return false;}
+}
+function isAllowedDevice(){
+return /SM-S926/i.test(navigator.userAgent);
+}
+function canEdit(){
+if(!isDeviceLocked())return true;
+return isAllowedDevice();
+}
+function guardEdit(action){
+if(canEdit()){if(action)action();return true;}
+toast('🔒 Edição bloqueada — apenas o dispositivo do administrador pode alterar o roteiro',4000);
+return false;
+}
+function toggleDeviceLock(){
+const locked=isDeviceLocked();
+const newState=locked?'0':'1';
+try{localStorage.setItem('campos-device-lock',newState);}catch(e){}
+if(fbDB)fbDB.ref('tripState/deviceLock').set(newState==='1').catch(()=>{});
+toast(newState==='1'?'🔒 Edições bloqueadas — somente S24+':'🔓 Edições desbloqueadas para todos',3000);
+renderAdminPanel();
+}
+function resetChronologicalOrder(){
+const eff=getEffectiveDays();
+for(const dk of Object.keys(eff)){
+delete userOrder[dk];
+}
+saveUserOrder();
+for(const dk of Object.keys(eff)){
+recalcTimes(dk);
+}
+renderDays();
+toast('📅 Roteiro reorganizado em ordem cronológica',3000);
+renderAdminPanel();
+}
+function renderAdminPanel(){
+const panel=document.getElementById('adminPanelOverlay');
+if(!panel)return;
 const uid=getMyUid();
 const isAdm=isAppAdmin();
-/* Mostra UID completo num toast longo + copia para clipboard */
-const msg='🔑 UID: '+uid+(isAdm?' ✅ ADMIN':'');
-toast(msg,5000);
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(uid).then(()=>toast('📋 UID copiado!')).catch(()=>{});}
+const locked=isDeviceLocked();
+const allowed=isAllowedDevice();
+panel.innerHTML=`
+<div style="background:var(--card);border-radius:16px;padding:24px;max-width:380px;width:90%;color:var(--tx);box-shadow:0 8px 32px rgba(0,0,0,.3)">
+<h3 style="margin:0 0 16px;font-size:18px">🔧 Painel Admin</h3>
+<p style="font-size:12px;opacity:.7;word-break:break-all">UID: ${uid} ${isAdm?'✅ Admin':''}</p>
+<p style="font-size:12px;opacity:.7">Dispositivo: ${allowed?'✅ S24+ (autorizado)':'⚠️ Outro dispositivo'}</p>
+<hr style="border:none;border-top:1px solid var(--bd);margin:12px 0">
+<button onclick="resetChronologicalOrder();closeAdminPanel()" style="width:100%;padding:12px;margin:6px 0;border:none;border-radius:10px;background:#2563eb;color:#fff;font-size:14px;font-weight:600;cursor:pointer">📅 Resetar ordem cronológica</button>
+<button onclick="toggleDeviceLock()" style="width:100%;padding:12px;margin:6px 0;border:none;border-radius:10px;background:${locked?'#16a34a':'#dc2626'};color:#fff;font-size:14px;font-weight:600;cursor:pointer">${locked?'🔓 Desbloquear edições':'🔒 Bloquear edições (somente S24+)'}</button>
+<button onclick="closeAdminPanel()" style="width:100%;padding:12px;margin:6px 0;border:none;border-radius:10px;background:var(--bd);color:var(--tx);font-size:14px;cursor:pointer">Fechar</button>
+</div>`;
+panel.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)';
+}
+function closeAdminPanel(){
+const panel=document.getElementById('adminPanelOverlay');
+if(panel){panel.style.display='none';panel.innerHTML='';}
+}
+function showAdminPanel(){
+if(!isAppAdmin()){toast('⛔ Acesso restrito ao admin',3000);return;}
+let panel=document.getElementById('adminPanelOverlay');
+if(!panel){panel=document.createElement('div');panel.id='adminPanelOverlay';document.body.appendChild(panel);}
+renderAdminPanel();
 }
 /* Long-press no botão de versão para revelar painel admin */
 document.addEventListener('DOMContentLoaded',()=>{
@@ -5152,7 +5215,7 @@ function clearAppCache(){
 const btn=document.querySelector('.cache-btn');
 if(btn){btn.textContent='⏳...';btn.disabled=true;}
 /* Preservar dados do usuário antes de limpar cache do SW */
-const KEEP_KEYS=['campos-ai-config','campos-user','campos-chat','campos-disc','campos-done','campos-moves','campos-edits','campos-deleted','campos-firebase-uid','campos-user-cards','campos-user-order','campos-diary','campos-badges','campos-notif','campos-squeezed','campos-pack','campos-packoff','campos-packextra','campos-packwho','campos-weather','campos-hidden-places','campos-voz','campos-voice','campos-voice-rate','campos-auto-read','campos-tk-counts','campos-theme','campos-routes'];
+const KEEP_KEYS=['campos-ai-config','campos-user','campos-chat','campos-disc','campos-done','campos-moves','campos-edits','campos-deleted','campos-firebase-uid','campos-user-cards','campos-user-order','campos-diary','campos-badges','campos-notif','campos-squeezed','campos-pack','campos-packoff','campos-packextra','campos-packwho','campos-weather','campos-hidden-places','campos-voz','campos-voice','campos-voice-rate','campos-auto-read','campos-tk-counts','campos-theme','campos-routes','campos-device-lock'];
 const backup={};
 KEEP_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)backup[k]=v;}catch(e){}});
 if('serviceWorker' in navigator){
@@ -5195,7 +5258,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=108').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=109').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
