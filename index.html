@@ -486,7 +486,7 @@ textarea.cf-input{min-height:50px;resize:vertical}
 </head>
 <body>
 <header class="hd">
-<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v110</button>
+<button class="cache-btn" onclick="clearAppCache()" oncontextmenu="event.preventDefault();showAdminPanel()" title="Atualizar app · Segure para ver UID" aria-label="Limpar cache e atualizar o app">↻ v111</button>
 <h1>🏔️ Campos do Jordão 2027</h1>
 <small>12–14 Fev · Serra da Mantiqueira</small>
 <div class="wb" id="weatherBanner">
@@ -906,57 +906,36 @@ const PACK=[
 
 const DAYS={
 12:[
-{tk:"0500",t:"05:00",n:"Ida ao Aeroporto de Brasília",d:"Check-in LATAM no Aeroporto de Brasília (BSB).",c:"blue",tags:[],x:"",h:"1h45",p:""},
-{tk:"0645",t:"06:45",n:"✈️ Voo BSB → GRU — LA3260",d:"Decolagem às 06:45. Duração ~1h45. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
-{tk:"0830",t:"08:30",n:"Chegada em Guarulhos (GRU)",d:"Desembarque, retirar bagagem e encontrar transfer.",c:"blue",tags:["Confirmado"],x:"",h:"1h",p:""},
-{tk:"0930",t:"09:30",n:"Transfer GRU → Campos do Jordão",d:"~3h de viagem pela SP-123. Paisagem linda da serra!",c:"blue",tags:[],x:"",h:"3h",p:""},
-{tk:"1230",t:"12:30",n:"Check-in + Almoço",d:"Acomodar na hospedagem e almoçar. Descanso breve.",c:"gold",tags:[],x:"",h:"1h30",p:""},
-{tk:"1400",t:"14:00",n:"🚗 Capivari → Portal",d:"~9 km. Se o transfer passar pelo portal na chegada, parem lá e pulem este trecho — economiza 40 min.",c:"accent",tags:[],_nav:true,x:"",h:"20 min",p:"Portal de Campos do Jordão"},
-{tk:"1420",t:"14:20",n:"Portal de Campos do Jordão",d:"Parada para a foto clássica no portal de entrada da cidade.",c:"green",tags:["Gratuito"],x:"",h:"20 min",p:"Portal de Campos do Jordão"},
-{tk:"1440",t:"14:40",n:"🚗 Portal → Vila Capivari",d:"~9 km de volta ao centro.",c:"accent",tags:[],_nav:true,x:"",h:"20 min",p:"Vila Capivari"},
-{tk:"1500",t:"15:00",n:"Vila Capivari",d:"Passeio a pé pelo centro turístico. Lojas, chocolate, artesanato.",c:"accent",tags:[],x:"",h:"1h15",p:""},
-{tk:"1615",t:"16:15",n:"🚶 Vila → Parque Capivari",d:"A pé, ali do lado.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Parque Capivari"},
-{tk:"1625",t:"16:25",n:"Parque Capivari + Teleférico",d:"Teleférico do Morro do Elefante com vista panorâmica — a subida leva ~3 min. Na sexta funciona até 20h.",c:"blue",tags:["Comprar"],x:"R$60 cabine · R$30 cadeirinha",h:"1h35",p:"Teleférico Morro do Elefante"},
-{tk:"1800",t:"18:00",n:"Tempo livre na Vila",d:"Explorar lojas, tomar um café ou chocolate quente.",c:"accent",tags:[],x:"",h:"1h15",p:""},
-{tk:"1915",t:"19:15",n:"🚶 Vila → Baden Baden",d:"A pé pela Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"15 min",p:"Cervejaria Baden Baden"},
-{tk:"1930",t:"19:30",n:"Jantar — Baden Baden",d:"Cervejas artesanais premiadas + gastronomia. Na sexta funciona das 11h à 1h — sem pressa, mas reservem.",c:"gold",tags:["Comprar"],x:"R$80-120/p",h:"2h30",p:"Cervejaria Baden Baden"}
+{tk:"0645",t:"06:45",n:"✈️ Voo BSB → GRU — LA3260",d:"Estar no aeroporto de Brasília por volta das 05:00. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
+{tk:"0830",t:"08:30",n:"Chegada em Guarulhos (GRU)",d:"Desembarque, retirar bagagem e encontrar o transfer.",c:"blue",tags:["Confirmado"],x:"",h:"1h",p:""},
+{tk:"0930",t:"09:30",n:"Transfer GRU → Campos do Jordão",d:"~3h de viagem pela serra.",c:"blue",tags:[],x:"",h:"3h",p:""},
+{tk:"1230",t:"12:30",n:"Check-in no hotel",d:"Acomodar na hospedagem.",c:"accent",tags:[],x:"",h:"45 min",p:""},
+{tk:"1315",t:"13:15",n:"Almoço",d:"Primeiro almoço na serra.",c:"gold",tags:[],x:"",h:"1h30",p:""},
+{tk:"1500",t:"15:00",n:"Parque Capivari + Teleférico",d:"Teleférico do Morro do Elefante com vista panorâmica, com calma. Na sexta funciona até 20h.",c:"blue",tags:["Comprar"],x:"R$60 cabine · R$30 cadeirinha",h:"2h",p:"Teleférico Morro do Elefante"},
+{tk:"1700",t:"17:00",n:"Passeio pela Vila + fotos no Portal",d:"Passeio a pé pela Vila Capivari e fotos no Portal. O Portal fica a ~9 km: ir de carro (~20 min cada trecho).",c:"green",tags:["Gratuito"],x:"",h:"2h30",p:"Portal de Campos do Jordão"},
+{tk:"2000",t:"20:00",n:"Jantar — Baden Baden",d:"Cervejas artesanais premiadas e gastronomia. Reservar!",c:"gold",tags:["Comprar"],x:"R$80-120/p",h:"2h",p:"Cervejaria Baden Baden"}
 ],
 13:[
-{tk:"0730",t:"07:30",n:"Café da manhã no hotel",d:"Dia cheio pela frente — café reforçado, saída pontual.",c:"gold",tags:[],x:"",h:"45 min",p:""},
-{tk:"0815",t:"08:15",n:"🚗 Hotel → Pico do Itapeva",_nav:true,d:"~15 km. Últimos 3 km em estrada de terra. Sair cedo para chegar na abertura, às 9h.",c:"accent",tags:[],x:"",h:"45 min",p:"Pico do Itapeva"},
-{tk:"0900",t:"09:00",n:"Pico do Itapeva",d:"Mirante a 2.030m com vista do Vale do Paraíba. De manhã o ar é mais limpo e a vista rende mais. Leve agasalho: venta forte lá em cima. Funciona 9h-17h.",c:"green",tags:["Comprar"],x:"R$20/p",h:"1h",p:"Pico do Itapeva"},
-{tk:"1000",t:"10:00",n:"🚗 Pico do Itapeva → Horto Florestal",_nav:true,d:"~25 km atravessando a cidade de sul a norte.",c:"accent",tags:[],x:"",h:"45 min",p:"Horto Florestal"},
-{tk:"1045",t:"10:45",n:"Horto Florestal",d:"Parque Estadual: trilhas entre araucárias, lago e fauna. Dá para ver macacos e aves pela manhã.",c:"green",tags:["Comprar"],x:"R$17/p",h:"1h15",p:"Horto Florestal"},
-{tk:"1200",t:"12:00",n:"🚗 Horto Florestal → Vila Capivari",_nav:true,d:"~14 km de volta ao centro.",c:"accent",tags:[],x:"",h:"25 min",p:"Vila Capivari"},
-{tk:"1225",t:"12:25",n:"Almoço — Mercearia Campos",d:"Cozinha contemporânea, ambiente charmoso. Sem correria: o Palácio só reabre às 14h.",c:"gold",tags:[],x:"R$60-100/p",h:"1h25",p:"Mercearia Campos"},
-{tk:"1350",t:"13:50",n:"🚗 Capivari → Palácio + senha",_nav:true,d:"~3 km. Chegar antes das 14h: as senhas saem por ordem de chegada, em grupos de até 20 pessoas.",c:"accent",tags:[],x:"",h:"10 min",p:"Palácio Boa Vista"},
-{tk:"1400",t:"14:00",n:"Palácio Boa Vista",d:"Residência de inverno do governador e museu de arte — Portinari, Di Cavalcanti, Tarsila. Visita guiada de ~30 min + jardins. Gratuito. ATENÇÃO: abre 10h-12h e 14h-17h, fecha no almoço.",c:"green",tags:["Gratuito"],x:"",h:"1h",p:"Palácio Boa Vista"},
-{tk:"1500",t:"15:00",n:"🚗 Palácio → Parque Amantikir",_nav:true,d:"~5 km subindo o Alto do Capivari.",c:"accent",tags:[],x:"",h:"15 min",p:"Parque Amantikir"},
-{tk:"1515",t:"15:15",n:"Parque Amantikir",d:"22 jardins temáticos inspirados em jardins do mundo. Fecha às 17h — entrar até 16h.",c:"green",tags:["Comprar"],x:"R$80 (R$40 meia)",h:"1h30",p:"Parque Amantikir"},
-{tk:"1645",t:"16:45",n:"🚗 Amantikir → Ducha de Prata",_nav:true,d:"~8 km descendo em direção ao centro.",c:"accent",tags:[],x:"",h:"20 min",p:"Ducha de Prata"},
-{tk:"1705",t:"17:05",n:"Ducha de Prata",d:"Quedas d'água cênicas, trilha curta e lojinhas de artesanato. Gratuito!",c:"green",tags:["Gratuito"],x:"",h:"30 min",p:"Ducha de Prata"},
-{tk:"1735",t:"17:35",n:"🚗 Ducha de Prata → hotel",_nav:true,d:"~5 km de volta à Vila Capivari.",c:"accent",tags:[],x:"",h:"10 min",p:""},
-{tk:"1745",t:"17:45",n:"Retorno ao hotel",d:"Banho, descanso e troca de roupa. Folga de sobra caso algo atrase durante o dia.",c:"accent",tags:[],x:"",h:"2h",p:""},
-{tk:"1945",t:"19:45",n:"🚶 Hotel → Só Queijo",_nav:true,d:"A pé pela Vila Capivari.",c:"accent",tags:[],x:"",h:"15 min",p:"Só Queijo Fondue"},
+{tk:"0730",t:"07:30",n:"Café da manhã no hotel",d:"Café reforçado, saída às 08:15.",c:"gold",tags:[],x:"",h:"45 min",p:""},
+{tk:"0815",t:"08:15",n:"🚗 Saída → Pico do Itapeva",d:"~15 km, últimos 3 km em estrada de terra.",c:"accent",tags:[],x:"",h:"45 min",p:"Pico do Itapeva"},
+{tk:"0900",t:"09:00",n:"Pico do Itapeva",d:"Mirante a 2.030m com vista do Vale do Paraíba. Leve agasalho. Saída às 10:00 para o Horto (~45 min).",c:"green",tags:["Comprar"],x:"R$20/p",h:"1h",p:"Pico do Itapeva"},
+{tk:"1045",t:"10:45",n:"Horto Florestal",d:"Trilhas entre araucárias, lago e fauna. Às 12:00, volta ao centro.",c:"green",tags:["Comprar"],x:"R$17/p",h:"1h15",p:"Horto Florestal"},
+{tk:"1230",t:"12:30",n:"Almoço — Mercearia Campos",d:"Cozinha contemporânea, ambiente charmoso.",c:"gold",tags:[],x:"R$60-100/p",h:"1h30",p:"Mercearia Campos"},
+{tk:"1415",t:"14:15",n:"Palácio Boa Vista",d:"Residência de inverno do governador e museu de arte. Abre 14h-17h à tarde; senhas por ordem de chegada.",c:"green",tags:["Gratuito"],x:"",h:"1h",p:"Palácio Boa Vista"},
+{tk:"1545",t:"15:45",n:"Ducha de Prata",d:"Quedas d'água, trilha curta e artesanato.",c:"green",tags:["Gratuito"],x:"",h:"45 min",p:"Ducha de Prata"},
+{tk:"1630",t:"16:30",n:"Retorno ao hotel + descanso",d:"Banho, descanso e troca de roupa.",c:"accent",tags:[],x:"",h:"3h30",p:""},
 {tk:"2000",t:"20:00",n:"Fondue — Só Queijo",d:"Fondue completo (queijo + carne + chocolate). Reservar! Funciona 20h-23h.",c:"gold",tags:["Comprar"],x:"R$120-160/p",h:"2h30",p:"Só Queijo Fondue"}
 ],
 14:[
-{tk:"0830",t:"08:30",n:"Café da manhã no hotel",d:"Último café na serra. Aproveitar!",c:"gold",tags:[],x:"",h:"1h",p:""},
-{tk:"0930",t:"09:30",n:"Arrumar malas + check-out",d:"Check-out costuma ser até 12h. Deixem as malas na recepção e aproveitem a manhã livres.",c:"accent",tags:[],x:"",h:"1h",p:""},
-{tk:"1030",t:"10:30",n:"🚶 Hotel → Boulevard Genève",d:"A pé pela Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Boulevard Genève"},
-{tk:"1040",t:"10:40",n:"Boulevard Genève + Compras",d:"Malharias, chocolates, souvenirs. As lojas costumam abrir às 10h — não adianta chegar antes.",c:"accent",tags:[],x:"",h:"1h30",p:"Boulevard Genève"},
-{tk:"1210",t:"12:10",n:"🚶 Boulevard → restaurante",d:"A pé, tudo na Vila Capivari.",c:"accent",tags:[],_nav:true,x:"",h:"10 min",p:"Vila Capivari"},
-{tk:"1220",t:"12:20",n:"Almoço na Vila Capivari",d:"Último almoço na serra. Sem pressa — voo só às 23:15!",c:"gold",tags:[],x:"",h:"1h40",p:""},
-{tk:"1400",t:"14:00",n:"Últimas compras e café",d:"Chocolate quente, fotos finais e o que faltou comprar.",c:"accent",tags:[],x:"",h:"1h30",p:""},
-{tk:"1530",t:"15:30",n:"Pegar as malas no hotel",d:"Retirar a bagagem da recepção e conferir se não ficou nada no quarto.",c:"accent",tags:[],x:"",h:"30 min",p:""},
-{tk:"1600",t:"16:00",n:"Saída + Transfer → GRU",d:"3h de viagem de volta a Guarulhos. Domingo à noite a Dutra costuma congestionar — por isso a saída cedo.",c:"blue",tags:[],x:"",h:"3h",p:""},
-{tk:"1900",t:"19:00",n:"Chegada em Guarulhos",d:"Check-in, despacho de bagagem e jantar no terminal. Folga grande de propósito, caso o trânsito atrase.",c:"blue",tags:[],x:"",h:"4h15",p:""},
-{tk:"2355",t:"23:15",n:"✈️ Voo GRU → BSB — LA4535",d:"Decolagem às 23:15 — atenção: a LATAM antecipou este voo em 40 min. Duração 1h45. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
-{tk:"2400",t:"01:00",n:"Chegada em Brasília (BSB)",d:"Desembarque no Aeroporto de Brasília, já na segunda-feira. Fim da viagem! 🏠",c:"blue",tags:["Confirmado"],x:"",h:"30 min",p:""}
+{tk:"0830",t:"08:30",n:"Café da manhã no hotel",d:"Sem pressa. Check-out costuma ser até 12h: deixem as malas na recepção.",c:"gold",tags:[],x:"",h:"1h30",p:""},
+{tk:"1000",t:"10:00",n:"Compras: Boulevard Genève + chocolaterias",d:"Malharias, chocolates e souvenirs.",c:"accent",tags:[],x:"",h:"2h",p:"Boulevard Genève"},
+{tk:"1215",t:"12:15",n:"Almoço de despedida",d:"Último almoço na serra.",c:"gold",tags:[],x:"",h:"1h45",p:""},
+{tk:"1400",t:"14:00",n:"Café final, fotos e malas no hotel",d:"Chocolate quente, fotos finais e retirar a bagagem.",c:"accent",tags:[],x:"",h:"2h",p:""},
+{tk:"1600",t:"16:00",n:"Saída do transfer → GRU",d:"~3h de viagem, chegada prevista 19:00. Folga para o trânsito de domingo.",c:"blue",tags:[],x:"",h:"3h",p:""},
+{tk:"2355",t:"23:15",n:"✈️ Voo GRU → BSB — LA4535",d:"Atenção: a LATAM antecipou este voo em 40 min. Todos no mesmo voo!",c:"blue",tags:["Confirmado"],x:"",h:"1h45",p:""},
+{tk:"2400",t:"01:00",n:"Chegada em Brasília (BSB)",d:"Já na segunda-feira. Fim da viagem! 🏠",c:"blue",tags:["Confirmado"],x:"",h:"30 min",p:""}
 ]
 };
-
-const TICKETS={};
 
 const KB=[
 {k:["história","campos","jordão","origem"],a:"Campos do Jordão foi fundada em 1874. No início do séc. XX, tornou-se refúgio para tratamento de tuberculose pelo clima de altitude. Nos anos 50-60, transformou-se em destino turístico, ganhando o apelido de 'Suíça Brasileira'."},
@@ -1002,6 +981,10 @@ const KB=[
 /* ====== STATE ====== */
 const SITE_URL='https://jlucianocarneiro.github.io/campos-jordao-2027/';
 let doneItems={},movedItems=[],editedItems=[],deletedItems=[];
+/* PLAN_ID só muda quando o roteiro base é refeito: descarta ajustes do plano anterior */
+const PLAN_ID='p111';
+try{if(localStorage.getItem('campos-plan')!==PLAN_ID){['campos-edits','campos-moves','campos-deleted','campos-user-order','campos-squeezed'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('campos-plan',PLAN_ID);}}catch(e){}
+function cardDay(c){return c.plan===PLAN_ID?c.day:'';}
 function loadTripState(){
 try{doneItems=JSON.parse(localStorage.getItem('campos-done'))||{}}catch(e){doneItems={}}
 try{movedItems=JSON.parse(localStorage.getItem('campos-moves'))||[]}catch(e){movedItems=[]}
@@ -1010,12 +993,12 @@ try{deletedItems=JSON.parse(localStorage.getItem('campos-deleted'))||[]}catch(e)
 }
 function _fbSave(path,data){if(!fbReady||!fbDB)return;_tripStateIgnore=true;try{fbDB.ref('tripState/'+path).set(data)}catch(e){}setTimeout(()=>{_tripStateIgnore=false},500);}
 function saveDone(){try{localStorage.setItem('campos-done',JSON.stringify(doneItems))}catch(e){}_fbSave('done',doneItems);}
-function saveMoves(){try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}_fbSave('moves',movedItems);}
-function saveEdits(){try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}_fbSave('edits',editedItems);}
+function saveMoves(){try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}_fbSave(PLAN_ID+'/moves',movedItems);}
+function saveEdits(){try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}_fbSave(PLAN_ID+'/edits',editedItems);}
 /* Items com duração comprimida entre âncoras — marca visual ⚠️ */
 function getSqueezedKeys(){try{return JSON.parse(localStorage.getItem('campos-squeezed')||'{}');}catch(e){return {};}}
 function saveSqueezedKeys(obj){try{localStorage.setItem('campos-squeezed',JSON.stringify(obj));}catch(e){}}
-function saveDeleted(){try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}_fbSave('deleted',deletedItems);}
+function saveDeleted(){try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}_fbSave(PLAN_ID+'/deleted',deletedItems);}
 loadTripState();
 
 /* Sincronizar estado do roteiro via Firebase para todos compartilharem o mesmo */
@@ -1027,11 +1010,12 @@ if(_tripStateIgnore)return;
 const val=snap.val();
 if(!val)return;
 let changed=false;
+const pl=val[PLAN_ID]||{};
 if(val.done){doneItems=val.done;try{localStorage.setItem('campos-done',JSON.stringify(doneItems))}catch(e){}changed=true;}
-if(val.moves){movedItems=val.moves;try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}changed=true;}
-if(val.edits){editedItems=val.edits;try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}changed=true;}
-if(val.deleted){deletedItems=val.deleted;try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}changed=true;}
-if(val.order){userOrder=val.order;try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}sanitizeUserOrder();changed=true;}
+if(pl.moves){movedItems=pl.moves;try{localStorage.setItem('campos-moves',JSON.stringify(movedItems))}catch(e){}changed=true;}
+if(pl.edits){editedItems=pl.edits;try{localStorage.setItem('campos-edits',JSON.stringify(editedItems))}catch(e){}changed=true;}
+if(pl.deleted){deletedItems=pl.deleted;try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}changed=true;}
+if(pl.order){userOrder=pl.order;try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}changed=true;}
 if(changed)renderDays();
 });
 }
@@ -1084,23 +1068,8 @@ loadUserCards();
 /* Per-user card order per day */
 let userOrder={};
 function loadUserOrder(){try{userOrder=JSON.parse(localStorage.getItem('campos-user-order'))||{};}catch(e){userOrder={};}}
-function saveUserOrder(){try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}_fbSave('order',userOrder);}
+function saveUserOrder(){try{localStorage.setItem('campos-user-order',JSON.stringify(userOrder))}catch(e){}_fbSave(PLAN_ID+'/order',userOrder);}
 loadUserOrder();
-
-/* Sanitize: clear userOrder entries that produce non-chronological sequence */
-function sanitizeUserOrder(){
-let dirty=false;
-for(const dk of Object.keys(userOrder)){
-const ord=userOrder[dk];
-if(!ord||!ord.length)continue;
-/* check if order is already chronological */
-let ok=true;
-for(let i=1;i<ord.length;i++){if(ord[i]<ord[i-1]){ok=false;break;}}
-if(!ok){delete userOrder[dk];dirty=true;}
-}
-if(dirty)saveUserOrder();
-}
-sanitizeUserOrder();
 
 /* ====== UNDO / SAVE BAR ====== */
 let _undoSnap=null,_undoTimer=null,_undoBar=null,_undoCountdown=0;
@@ -1109,11 +1078,7 @@ return{userOrder:JSON.parse(JSON.stringify(userOrder)),editedItems:JSON.parse(JS
 }
 function restoreSnapshot(s){
 userOrder=JSON.parse(JSON.stringify(s.userOrder));editedItems=JSON.parse(JSON.stringify(s.editedItems));movedItems=JSON.parse(JSON.stringify(s.movedItems));deletedItems=[...s.deletedItems];userCards=JSON.parse(JSON.stringify(s.userCards));
-saveUserOrder();try{localStorage.setItem('campos-edited',JSON.stringify(editedItems))}catch(e){}
-try{localStorage.setItem('campos-moved',JSON.stringify(movedItems))}catch(e){}
-try{localStorage.setItem('campos-deleted',JSON.stringify(deletedItems))}catch(e){}
-try{localStorage.setItem('campos-user-cards',JSON.stringify(userCards))}catch(e){}
-_fbSave('edits',editedItems);_fbSave('moves',movedItems);_fbSave('deleted',deletedItems);
+saveUserOrder();saveEdits();saveMoves();saveDeleted();saveUserCards();
 renderDays();
 }
 function showUndoBar(dayKey){
@@ -1140,7 +1105,7 @@ function afterChange(dayKey){showUndoBar(dayKey);}
 async function validateWithAI(dk){
 if(!dk)return;
 const eff=getEffectiveDays();const items=eff[dk];if(!items||!items.length)return;
-const dayLabel={'d1':'Quinta 12/02','d2':'Sexta 13/02','d3':'Sábado 14/02','d0':'Extras'}[dk]||dk;
+const dayLabel={'12':'Sexta 12/02','13':'Sábado 13/02','14':'Domingo 14/02'}[dk]||dk;
 const summary=items.map(it=>`${it.t||'--:--'} ${it.n} (${it.h||'?'}) [${(it.tags||[]).join(',')}]`).join('\n');
 const prompt=`Você é o assistente do Guia Campos do Jordão 2027. Analise o roteiro do dia ${dayLabel}:\n${summary}\n\nVerifique:\n1. Conflitos de horário (sobreposições)\n2. Atividades em horários fora do funcionamento\n3. Tempo insuficiente entre atividades considerando deslocamento\n4. Problemas de sequência lógica\n\nResponda APENAS com alertas concisos. Se tudo estiver OK, diga "✅ Roteiro OK". Máximo 3 linhas.`;
 try{
@@ -1158,7 +1123,7 @@ if(dayEl){const parent=dayEl.closest('.dp');if(parent){const existing=parent.que
 }
 
 /* ====== EFFECTIVE DAYS ====== */
-function getEffectiveDays(){
+function getEffectiveDays(manualOrder){
 const eff={};
 for(const dk of Object.keys(DAYS)){
 eff[dk]=DAYS[dk].filter(it=>!deletedItems.includes(dk+'-'+it.tk)).map(it=>{
@@ -1186,7 +1151,7 @@ eff[mv.toDay].push(item);
 }}}
 // apply user-created cards
 for(const card of userCards){
-if(card.day&&eff[card.day]){
+if(cardDay(card)&&eff[card.day]){
 const existing=eff[card.day].find(it=>it.tk===card.tk);
 if(!existing&&!deletedItems.includes(card.day+'-'+card.tk)){
 const ed=editedItems.find(e=>e.day===card.day&&e.tk===card.tk);
@@ -1195,23 +1160,12 @@ eff[card.day].push(merged);
 }
 }
 }
-// apply user ordering per day
+/* Ordem cronológica é a REGRA 1. A ordem do arraste (manualOrder) só vale para o recálculo. */
+const startMin=it=>{const m=parseTimeG(it.t);return m===null?9999:m<300?m+1440:m;};
 for(const dk of Object.keys(eff)){
-if(userOrder[dk]&&userOrder[dk].length){
-const order=userOrder[dk];
-eff[dk].sort((a,b)=>{
-const ia=order.indexOf(a.tk),ib=order.indexOf(b.tk);
-if(ia===-1&&ib===-1)return a.tk.localeCompare(b.tk);
-if(ia===-1)return 1;
-if(ib===-1)return -1;
-return ia-ib;
-});
-}else{
-eff[dk].sort((a,b)=>a.tk.localeCompare(b.tk));
-}
-/* Nota: NÃO re-sort cronológico aqui — recalcTimes já garante
-   horários crescentes. Re-sort apagaria a intenção do drag do usuário.
-   Itens após meia-noite: tratados pelo recalcTimes com +1440. */
+const order=userOrder[dk]||[];
+const pos=it=>{const i=order.indexOf(it.tk);return i===-1?999:i;};
+eff[dk].sort((a,b)=>(manualOrder?pos(a)-pos(b):startMin(a)-startMin(b)||pos(a)-pos(b))||a.tk.localeCompare(b.tk));
 }
 return eff;
 }
@@ -2211,9 +2165,10 @@ if(eff[diaViagem]){
 const items=eff[diaViagem];
 const hhmm=String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');
 for(let i=0;i<items.length;i++){
-const nextTk=items[i+1]?items[i+1].tk:'2400';
-if(hhmm>=items[i].tk&&hhmm<nextTk){atividadeAtual=items[i].n;if(items[i+1])proxAtividade=items[i+1].n+' às '+items[i+1].t;break;}
-if(hhmm<items[i].tk){proxAtividade=items[i].n+' às '+items[i].t;break;}
+const at=it=>String(it.t||'').replace(':','');
+const nextT=items[i+1]&&at(items[i+1])>at(items[i])?at(items[i+1]):'2400';
+if(hhmm>=at(items[i])&&hhmm<nextT){atividadeAtual=items[i].n;if(items[i+1])proxAtividade=items[i+1].n+' às '+items[i+1].t;break;}
+if(hhmm<at(items[i])){proxAtividade=items[i].n+' às '+items[i].t;break;}
 }}
 
 // GPS context
@@ -3826,7 +3781,7 @@ const card={
 tk:'uc-'+Date.now(),
 t:time,n:name,d:desc,c:color,
 tags:tags,x:cost,h:duration,p:place,
-day:day,
+day:day,plan:PLAN_ID,
 _creator:user,
 _createdAt:Date.now()
 };
@@ -3950,7 +3905,7 @@ src={tk:tk,n:f.n,d:f.d,c:f._paid?'gold':'green',tags:f._paid?[]:['Gratuito'],h:f
 src=userCards.find(c=>c.tk===tk);
 }
 if(!src)return;
-const card={...src,tk:isFree?tk:'uc-'+Date.now(),day:toDay,_creator:user,_createdAt:Date.now()};
+const card={...src,tk:isFree?tk:'uc-'+Date.now(),day:toDay,plan:PLAN_ID,_creator:user,_createdAt:Date.now()};
 userCards.push(card);
 saveUserCards();
 closeCatalog();
@@ -4140,8 +4095,8 @@ _dg.scrollTimer=setInterval(()=>window.scrollBy(0,8),16);
    - Cursor nunca volta: se âncora fixa < cursor, cursor avança para após a âncora
    - Dia com 24h (00:00–23:59)
 */
-function recalcTimes(dk){
-const eff=getEffectiveDays();
+function recalcTimes(dk,movedTk){
+const eff=getEffectiveDays(!!movedTk);
 const items=eff[dk]||[];
 if(items.length<2)return;
 function parseDur(s){
@@ -4178,33 +4133,11 @@ if(!p)return null;
 return parseInt(p[1])*60+parseInt(p[2]||0);
 }
 function fmtTime(mins){
-mins=Math.max(0,Math.min(1439,Math.round(mins)));
+mins=((Math.round(mins)%1440)+1440)%1440;
 const h=Math.floor(mins/60),m=mins%60;
 return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
 }
-/* Cursor inicial: derivar da primeira âncora (retroativo) ou do tk original.
-   NUNCA usar items[0].t que pode conter horário stale/editado. */
-let cursor=300; /* fallback 05:00 */
-let firstAnchorIdx=-1;
-for(let i=0;i<items.length;i++){
-if(items[i].tags&&items[i].tags.includes('Confirmado')&&parseTime(items[i].t)!==null){firstAnchorIdx=i;break;}
-}
-if(firstAnchorIdx===0){
-cursor=parseTime(items[0].t);
-}else if(firstAnchorIdx>0){
-/* Calcular retroativamente: âncora - soma durações dos items anteriores */
-const anchorTime=parseTime(items[firstAnchorIdx].t);
-let totalDurBefore=0;
-for(let i=0;i<firstAnchorIdx;i++)totalDurBefore+=parseDur(items[i].h);
-cursor=Math.max(0,anchorTime-totalDurBefore);
-}else{
-/* Sem âncoras: usar tk original do 1º item */
-const origTk=items[0].tk;
-if(origTk&&origTk.length>=4&&!origTk.startsWith('uc-')){
-const h=parseInt(origTk.substring(0,2)),m=parseInt(origTk.substring(2,4));
-if(!isNaN(h)&&!isNaN(m))cursor=h*60+m;
-}
-}
+let cursor=0;
 const newTimes=[];
 for(let i=0;i<items.length;i++){
 const it=items[i];
@@ -4220,7 +4153,13 @@ const anchorMin=origMin<cursor&&origMin<360?origMin+1440:origMin;
 cursor=anchorMin+dur;
 newTimes.push(null); /* não alterar */
 }else{
-/* Item livre: recebe o cursor atual */
+/* Item livre: mantém o horário planejado; só é empurrado se houver sobreposição.
+   O item arrastado assume o fim do anterior. */
+let planned=origMin;
+if(planned!==null&&planned<300)planned+=1440;
+let start=planned===null?cursor:Math.max(cursor,planned);
+if(it.tk===movedTk&&cursor>0)start=cursor;
+cursor=start;
 /* Verificar se próxima âncora esmaga a duração */
 let effectiveDur=dur;
 let squeezed=false;
@@ -4303,7 +4242,7 @@ cards.splice(above?idx:idx+1,0,_dg.tk);
 // migration between days
 if(targetDay!==_dg.day){
 const uc=userCards.find(c=>c.tk===_dg.tk);
-if(uc){uc.day=targetDay;saveUserCards();}
+if(uc){uc.day=targetDay;uc.plan=PLAN_ID;saveUserCards();}
 else{
 const ex=movedItems.findIndex(m=>m.tk===_dg.tk);
 if(ex>-1)movedItems.splice(ex,1);
@@ -4317,7 +4256,7 @@ userOrder[_dg.day]=userOrder[_dg.day].filter(t=>t!==_dg.tk);
 }
 userOrder[targetDay]=cards;
 saveUserOrder();
-recalcTimes(targetDay);
+recalcTimes(targetDay,_dg.tk);
 if(targetDay!==_dg.day)recalcTimes(_dg.day);
 _dg.active=false;
 _dgCleanup();
@@ -4397,7 +4336,7 @@ if(!inItinerary.has(freeId)&&!deletedItems.some(d=>d.endsWith(freeId))){
 available.push({tk:freeId,n:f.n,d:f.d,t:'',h:f.q||'',x:'',p:'',c:'green',tags:['Gratuito'],_free:true,_warn:f.w||''});
 }}
 for(const c of userCards){
-if(!c.day||!eff[c.day]){
+if(!cardDay(c)||!eff[c.day]){
 if(!inItinerary.has(c.tk)){
 available.push({...c,_userCard:true});
 }}else{
@@ -4490,7 +4429,7 @@ const card={
 tk:data._free?tk:'uc-'+Date.now(),
 t:data.t||'',n:data.n,d:data.d||'',c:data.c||'blue',
 tags:data.tags||[],x:data.x||'',h:data.h||'',p:data.p||'',
-day:day,
+day:day,plan:PLAN_ID,
 _creator:user,
 _createdAt:Date.now()
 };
@@ -5306,7 +5245,7 @@ function clearAppCache(){
 const btn=document.querySelector('.cache-btn');
 if(btn){btn.textContent='⏳...';btn.disabled=true;}
 /* Preservar dados do usuário antes de limpar cache do SW */
-const KEEP_KEYS=['campos-ai-config','campos-user','campos-chat','campos-disc','campos-done','campos-moves','campos-edits','campos-deleted','campos-firebase-uid','campos-user-cards','campos-user-order','campos-diary','campos-badges','campos-notif','campos-squeezed','campos-pack','campos-packoff','campos-packextra','campos-packwho','campos-weather','campos-hidden-places','campos-voz','campos-voice','campos-voice-rate','campos-auto-read','campos-tk-counts','campos-theme','campos-routes','campos-device-lock'];
+const KEEP_KEYS=['campos-ai-config','campos-user','campos-chat','campos-disc','campos-done','campos-moves','campos-edits','campos-deleted','campos-firebase-uid','campos-plan','campos-user-cards','campos-user-order','campos-diary','campos-badges','campos-notif','campos-squeezed','campos-pack','campos-packoff','campos-packextra','campos-packwho','campos-weather','campos-hidden-places','campos-voz','campos-voice','campos-voice-rate','campos-auto-read','campos-tk-counts','campos-theme','campos-routes','campos-device-lock'];
 const backup={};
 KEEP_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)backup[k]=v;}catch(e){}});
 if('serviceWorker' in navigator){
@@ -5349,7 +5288,7 @@ const b=document.getElementById('updBanner');
 if(b)b.classList.add('show');
 }
 if('serviceWorker' in navigator&&onSite){
-navigator.serviceWorker.register('sw.js?v=110').then(reg=>{
+navigator.serviceWorker.register('sw.js?v=111').then(reg=>{
 reg.update().catch(()=>{});
 /* Já existe uma versão nova aguardando (aberto em outra aba antes) */
 if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
